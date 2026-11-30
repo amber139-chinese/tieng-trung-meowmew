@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quản lý bài tập HSK2 · Meow Meow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/hsk-theme.css">
+<style>
+.page{padding:24px 0 80px}
+.page h1{margin:0 0 4px;font:900 clamp(1.6rem,4vw,2.2rem)/1.2 var(--serif);color:var(--deep)}
+.page .sub{margin:0 0 20px;color:var(--muted)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.filters select,.filters input{
+  font:inherit;padding:9px 14px;border:1.5px solid var(--line);border-radius:999px;
+  background:var(--surface);color:var(--ink);min-width:140px}
+.filters select:focus,.filters input:focus{outline:0;border-color:var(--brand)}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.stat{padding:10px 16px;border-radius:14px;background:var(--brand-l);border:1.5px solid var(--line);font-weight:700;font-size:.9rem;color:var(--brand-d)}
+.stat b{color:var(--deep)}
+.table-wrap{overflow-x:auto;border-radius:var(--r);border:1.5px solid var(--line);background:var(--surface);box-shadow:var(--sh)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2);position:sticky;top:0}
+tr:hover td{background:var(--brand-l)}
+.score{font-weight:800;color:var(--ok)}.score.low{color:var(--bad)}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.78rem;font-weight:700;background:var(--gold-l);color:var(--gold-d)}
+.detail{max-width:280px;font-size:.82rem;color:var(--muted);line-height:1.45}
+.detail .wrong{color:var(--bad)}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+.msg{padding:14px 18px;border-radius:14px;margin-bottom:16px;font-weight:600}
+.msg.warn{background:var(--gold-l);color:var(--gold-d)}
+.msg.err{background:var(--bad-l);color:var(--bad)}
+.btn-sm{font:inherit;font-weight:700;font-size:.8rem;padding:6px 12px;border:0;border-radius:999px;background:var(--brand-l);color:var(--brand-d);cursor:pointer}
+.btn-sm:hover{background:var(--brand);color:#fff}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap tb">
+    <a class="tb-back" href="../hsk2.html">← Về HSK2</a>
+    <div class="tb-title"><i>管</i> Quản lý bài tập HSK2</div>
+  </div>
+</header>
+<main class="wrap page">
+  <div class="kick">Dành cho giáo viên</div>
+  <h1>Bài tập đã nộp</h1>
+  <p class="sub">Xem điểm, đáp án từng học sinh · lọc theo bài / lớp</p>
+  <div id="gate" class="msg warn">Đang kiểm tra quyền giáo viên…</div>
+  <div id="app" style="display:none">
+    <div class="filters">
+      <select id="fLesson"><option value="">Tất cả bài</option></select>
+      <input id="fClass" placeholder="Lọc theo lớp…">
+      <input id="fName" placeholder="Tìm tên học viên…">
+      <button class="btn sm" id="btnReload" type="button">Làm mới</button>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Thời gian</th>
+            <th>Họ tên</th>
+            <th>Lớp</th>
+            <th>Bài</th>
+            <th>Điểm</th>
+            <th>Câu sai</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="tb"></tbody>
+      </table>
+      <div class="empty" id="empty" style="display:none">Chưa có bài nộp nào.</div>
+    </div>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* Cấu hình — dùng chung project Supabase của site Meow Meow.
+   Nếu site đã có window.supabaseClient / meow-auth thì ưu tiên dùng cái đó. */
+var SUPABASE_URL = window.MEOW_SUPABASE_URL || "";
+var SUPABASE_ANON = window.MEOW_SUPABASE_ANON || "";
+var TABLE = "hsk_submissions";
+
+function getSb(){
+  if(window.supabaseClient) return window.supabaseClient;
+  if(window.supabase && window.supabase.auth) return window.supabase;
+  if(SUPABASE_URL && SUPABASE_ANON && window.supabase && window.supabase.createClient){
+    return window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+  }
+  return null;
+}
+
+var rows = [];
+var gate = document.getElementById("gate");
+var app = document.getElementById("app");
+
+async function init(){
+  var sb = getSb();
+  if(!sb){
+    gate.className = "msg err";
+    gate.textContent = "Chưa kết nối Supabase. Mở trang này từ site chính (có meow-auth) hoặc điền SUPABASE_URL / ANON key.";
+    return;
+  }
+  var sess = (await sb.auth.getSession()).data.session;
+  if(!sess){
+    gate.className = "msg warn";
+    gate.innerHTML = 'Bạn cần <b>đăng nhập</b> tài khoản giáo viên để xem bài nộp.';
+    return;
+  }
+  var {data: adm, error: e1} = await sb.from("admin_users").select("id").eq("id", sess.user.id).maybeSingle();
+  if(e1 || !adm){
+    gate.className = "msg err";
+    gate.textContent = "Tài khoản này không có quyền giáo viên (không nằm trong admin_users).";
+    return;
+  }
+  gate.style.display = "none";
+  app.style.display = "";
+  await load();
+  document.getElementById("btnReload").onclick = load;
+  document.getElementById("fLesson").onchange = render;
+  document.getElementById("fClass").oninput = render;
+  document.getElementById("fName").oninput = render;
+}
+
+async function load(){
+  var sb = getSb();
+  var {data, error} = await sb.from(TABLE)
+    .select("*")
+    .eq("course", "HSK2")
+    .order("submitted_at", {ascending: false})
+    .limit(500);
+  if(error){
+    gate.style.display = "";
+    gate.className = "msg err";
+    gate.textContent = "Lỗi tải dữ liệu: " + error.message + " (kiểm tra bảng " + TABLE + " và RLS policy cho admin)";
+    return;
+  }
+  rows = data || [];
+  var lessons = {};
+  rows.forEach(function(r){ lessons[r.lesson] = 1; });
+  var sel = document.getElementById("fLesson");
+  var cur = sel.value;
+  sel.innerHTML = '<option value="">Tất cả bài</option>';
+  Object.keys(lessons).sort(function(a,b){return +a-+b}).forEach(function(n){
+    sel.innerHTML += '<option value="'+n+'">Bài '+n+'</option>';
+  });
+  sel.value = cur;
+  render();
+}
+
+function render(){
+  var lesson = document.getElementById("fLesson").value;
+  var cls = (document.getElementById("fClass").value || "").trim().toLowerCase();
+  var name = (document.getElementById("fName").value || "").trim().toLowerCase();
+  var list = rows.filter(function(r){
+    if(lesson && String(r.lesson) !== lesson) return false;
+    if(cls && !(r.class_name||"").toLowerCase().includes(cls)) return false;
+    if(name && !(r.student_name||"").toLowerCase().includes(name)) return false;
+    return true;
+  });
+  var tb = document.getElementById("tb");
+  var empty = document.getElementById("empty");
+  tb.innerHTML = "";
+  if(!list.length){ empty.style.display = ""; return; }
+  empty.style.display = "none";
+  var sum = 0;
+  list.forEach(function(r){
+    sum += r.percent || 0;
+    var wrong = (r.wrong_summary || "").trim() || "—";
+    var low = (r.percent || 0) < 60;
+    var tr = document.createElement("tr");
+    var t = r.submitted_at ? new Date(r.submitted_at).toLocaleString("vi-VN") : "—";
+    tr.innerHTML =
+      "<td>"+t+"</td>"+
+      "<td><b>"+(r.student_name||"—")+"</b></td>"+
+      "<td>"+(r.class_name||"—")+"</td>"+
+      "<td><span class='badge'>Bài "+r.lesson+"</span></td>"+
+      "<td class='score"+(low?" low":"")+"'>"+r.score+"/"+r.total+" <small>("+r.percent+"%)</small></td>"+
+      "<td class='detail'><span class='wrong'>"+wrong+"</span></td>"+
+      "<td><button class='btn-sm' type='button' data-id='"+r.id+"'>Chi tiết</button></td>";
+    tb.appendChild(tr);
+  });
+  document.getElementById("stats").innerHTML =
+    "<div class='stat'>Số bài nộp: <b>"+list.length+"</b></div>"+
+    "<div class='stat'>Điểm TB: <b>"+(list.length?Math.round(sum/list.length):0)+"%</b></div>";
+  tb.querySelectorAll("button[data-id]").forEach(function(btn){
+    btn.onclick = function(){
+      var r = rows.find(function(x){return String(x.id)===btn.getAttribute("data-id")});
+      if(!r) return;
+      var ans = r.answers;
+      if(typeof ans === "string") try{ans=JSON.parse(ans)}catch(e){ans=[]}
+      var lines = (ans||[]).map(function(a){
+        return "Câu "+a.q+": "+(a.given||"—")+" → "+a.correct+(a.ok?" ✓":" ✗");
+      }).join("\n");
+      alert("Học viên: "+r.student_name+"\nBài "+r.lesson+" · "+r.score+"/"+r.total+"\n\n"+lines);
+    };
+  });
+}
+
+init();
+</script>
+<script defer src="/meow-auth.js" data-standalone></script>
+</body>
+</html>

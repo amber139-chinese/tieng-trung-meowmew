@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài tập HSK2 · Tiếng Trung Meow Meow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/hsk-theme.css">
+<style>
+.page{padding:28px 0 80px}
+.page .kick{margin-bottom:8px}
+.page h1{margin:0 0 6px;font:900 clamp(1.8rem,4.5vw,2.6rem)/1.2 var(--serif);color:var(--deep)}
+.page .sub{margin:0 0 28px;color:var(--muted);font-size:1.02rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card-lesson{display:block;text-decoration:none;color:inherit;padding:18px 20px;position:relative;overflow:hidden;transition:.2s}
+.card-lesson:hover{transform:translateY(-3px);border-color:var(--brand)}
+.card-lesson .num{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:12px;font:900 1rem var(--serif);color:#fff;background:linear-gradient(145deg,var(--brand-d),#58B4C8);transform:rotate(-4deg);margin-bottom:10px;box-shadow:0 6px 12px rgba(31,100,121,.2)}
+.card-lesson:nth-child(3n+2) .num{background:linear-gradient(145deg,#C98A1E,var(--gold))}
+.card-lesson:nth-child(3n) .num{background:linear-gradient(145deg,#D6453A,#F0806B)}
+.card-lesson b{display:block;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-d);margin-bottom:2px}
+.card-lesson .zh{display:block;font:700 1.15rem/1.4 var(--serif);color:var(--deep);margin-bottom:6px}
+.card-lesson .go{display:inline-flex;align-items:center;gap:4px;font-weight:800;font-size:.84rem;color:var(--accent)}
+.card-lesson.off{opacity:.5;pointer-events:none}
+.card-lesson.off .go{display:none}
+.card-lesson small{color:var(--muted);font-size:.82rem}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap tb">
+    <a class="tb-back" href="../hsk2.html">← Về HSK2</a>
+    <div class="tb-title"><i>2</i> Bài tập HSK2</div>
+  </div>
+</header>
+<main class="wrap page">
+  <div class="kick">Sổ tay học và luyện tập</div>
+  <h1>Bài tập HSK2 3.0</h1>
+  <p class="sub">Nghe – Đọc – Viết theo từng bài · New HSK 2</p>
+  <div class="grid" id="g"></div>
+</main>
+<script>
+var T=["她请我们吃了北京烤鸭","还是打车去北大吧！","我想去西安旅游！","你穿红色的很好看！","家月，快下来吧！","明天就是女儿的生日了","你怎么一下课就往外跑？","虽然你忘了，但是我记得","儿子的个子没有他那么高","快要开学了","我头疼","我这里比北京冷多了","我们爱上中文课！","一个人过年多没意思啊！","我想再去一次中国"];
+var READY=[1],g=document.getElementById("g");
+T.forEach(function(t,i){
+  var n=i+1,ok=READY.indexOf(n)>-1;
+  var a=document.createElement(ok?"a":"div");
+  a.className="card card-lesson"+(ok?"":" off");
+  if(ok)a.href="baitap-hsk2-bai"+(n<10?"0":"")+n+".html";
+  a.innerHTML='<div class="num">'+(n<10?"0":"")+n+'</div><b>BÀI '+(n<10?"0":"")+n+'</b><span class="zh">'+t+'</span>'+(ok?'<span class="go">Làm bài →</span>':'<small>Sắp ra mắt</small>');
+  g.appendChild(a);
+});
+</script>
+</body>
+</html>
