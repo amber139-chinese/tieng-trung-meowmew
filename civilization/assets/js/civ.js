@@ -16,6 +16,7 @@ const LESSONS=[
 ["dujiangyan","都江堰","Đô Giang Yển","Hệ thống thủy lợi hơn hai nghìn năm tuổi, điều tiết dòng Mân Giang mà không chắn ngang sông.","build","Thời Chiến Quốc",7],
 ["great-wall","万里长城","Vạn Lý Trường Thành","Một hệ thống phòng thủ được nối dài qua nhiều triều đại, không phải bức tường xây một lần.","build","Nhiều triều đại",8],
 ["silk-road","丝绸之路","Con đường Tơ lụa","Không phải một con đường mà là cả mạng lưới nối Á – Âu: hàng hóa, tôn giáo và tri thức cùng lên đường.","exchange","Từ thời Hán",8],
+["grand-canal","大运河","Đại Vận Hà","Đường thủy nhân tạo nối Bắc – Nam: các giai đoạn đào, vận tải lương thực, âu thuyền và di sản.","build","Từ thế kỷ V TCN",7],
 ["zheng-he","郑和下西洋","Trịnh Hòa hạ Tây Dương","Bảy chuyến hải hành thời Minh: hạm đội, ngoại giao và giao thương trên Ấn Độ Dương.","exchange","Thời Minh",8],
 ["chinese-calligraphy","中国书法","Thư pháp Trung Hoa","Bút, mực, giấy, nghiên và năm dạng chữ – khi chữ viết trở thành nghệ thuật.","arts","Từ thời Tần – Hán",7],
 ["chinese-painting","中国画","Hội họa Trung Hoa","Sơn thủy, hoa điểu, khoảng trắng và thơ – thế giới ý cảnh của tranh mực.","arts","Từ thời Đông Tấn",7],
