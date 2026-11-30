@@ -27,14 +27,15 @@ const LESSONS=[
 ["classical-gardens","中国古典园林","Vườn cổ điển Trung Hoa","Núi đá, nước, cây cối và đình hiên – một bức tranh sơn thủy có thể bước vào.","arts","Thời Minh – Thanh",7],
 ["traditional-music","中国传统音乐","Âm nhạc truyền thống Trung Hoa","Cổ cầm, tỳ bà, nhị hồ, ngũ cung và âm nhạc của nhiều vùng, nhiều cộng đồng.","arts","Từ thời cổ đại",8],
 ["chinese-opera","中国戏曲","Kinh kịch và hí khúc Trung Hoa","Giọng hát, động tác, mặt phổ và quy ước sân khấu – một thế giới kể chuyện bằng ước lệ.","arts","Từ thời Tống – Nguyên",8],
-["traditional-festivals","中国传统节日","Lễ hội truyền thống Trung Quốc","Mười lễ hội từ Tết đến Tiểu Niên: phong tục, ẩm thực và những truyền thuyết dân gian.","arts","Lịch âm – dương",9]];
+["traditional-festivals","中国传统节日","Lễ hội truyền thống Trung Quốc","Mười lễ hội từ Tết đến Tiểu Niên: phong tục, ẩm thực và những truyền thuyết dân gian.","arts","Lịch âm – dương",9],
+["traditional-clothing","中国传统服饰","Trang phục truyền thống Trung Quốc","Hán phục, Đường trang, sườn xám, màu sắc và hoa văn – bài song ngữ có pinyin, từ vựng và luyện nói.","arts","Qua nhiều triều đại",12]];
 const GROUPS=[["myth","Thần thoại & truyền thuyết","神话","Những câu chuyện kể về khởi nguyên của trời đất, con người và các vị anh hùng."],
 ["craft","Nông nghiệp & nghề thủ công","农桑","Hạt lúa, con tằm – nền tảng của đời sống và nền văn minh nông nghiệp."],
 ["invention","Phát minh","发明","Giấy, in ấn, thuốc súng, la bàn – những sáng chế làm đổi thay lịch sử."],
 ["build","Công trình & di sản","工程","Thủy lợi và phòng thủ – những công trình lớn dựng nên bằng tri thức và sức lao động nhiều thế hệ."],
 ["exchange","Giao lưu & thương mại","交流","Con đường Tơ lụa và hải hành thời Minh – nơi hàng hóa, con người và tri thức gặp nhau."],
 ["society","Tri thức & xã hội","学问","Thi cử và y học – nơi tri thức được tổ chức, truyền dạy và đi vào đời sống."],
-["arts","Văn hóa & nghệ thuật","文艺","Thư pháp, hội họa, vườn cảnh, âm nhạc, hí khúc và lễ hội – nơi chữ viết và hình ảnh trở thành thẩm mỹ."]];
+["arts","Văn hóa & nghệ thuật","文艺","Thư pháp, hội họa, vườn cảnh, âm nhạc, hí khúc, lễ hội và trang phục – nơi chữ viết và hình ảnh trở thành thẩm mỹ."]];
 const LS=(()=>{try{return window.localStorage}catch(e){return null}})();
 const isDone=s=>{try{return LS&&LS.getItem("civ:done:"+s)==="1"}catch(e){return false}};
 document.documentElement.classList.add("js");
@@ -72,6 +73,35 @@ lb.onclick=()=>lb.classList.remove("on");addEventListener("keydown",e=>e.key==="
 /* câu hỏi ôn tập */
 const qs=$$(".q");let right=0,answered=0;const score=document.createElement("div");score.className="quiz-score";score.setAttribute("aria-live","polite");if(qs.length)qs[qs.length-1].after(score);
 qs.forEach(q=>{const c=+q.dataset.a,bs=$$("button",q);bs.forEach((b,i)=>b.onclick=()=>{if(q.classList.contains("done"))return;q.classList.add("done");b.classList.add(i===c?"ok":"no");bs[c].classList.add("ok");answered++;if(i===c)right++;if(answered===qs.length){score.innerHTML=`<b>${right}/${qs.length}</b><span>${right===qs.length?"Xuất sắc! Bạn đã nắm chắc bài này.":right>=qs.length-2?"Tốt lắm! Đọc lại vài đoạn để chắc hơn nhé.":"Hãy đọc lại bài một lượt rồi thử lần nữa."}</span>`;score.classList.add("on")}})});
+
+/* song ngữ: ẩn/hiện pinyin, nghĩa Việt, từ khóa; ghi chú luyện nói; đánh dấu từng phần */
+(()=>{const art=$("article");if(!art||!$(".bi",art))return;const K="civ:bi:"+slug;let st={};try{st=JSON.parse(LS.getItem(K)||"{}")}catch(e){}
+const save=()=>{try{LS.setItem(K,JSON.stringify(st))}catch(e){}};
+const bar=document.createElement("div");bar.className="bi-bar";bar.innerHTML='<b>Hiển thị</b>';
+[["py","Pinyin"],["vi","Tiếng Việt"],["kw","Từ khóa"]].forEach(([k,l])=>{const b=document.createElement("button");b.textContent=l;const on=()=>st["no_"+k]!==1;const ap=()=>{art.classList.toggle("no-"+k,!on());document.body.classList.toggle("no-"+k,!on());b.setAttribute("aria-pressed",on())};b.onclick=()=>{st["no_"+k]=on()?1:0;save();ap()};ap();bar.append(b)});
+const first=$("section",art);if(first)first.before(bar);
+$$("textarea.own",art).forEach(a=>{a.value=(st.own&&st.own[a.dataset.k])||"";a.oninput=()=>{st.own=st.own||{};st.own[a.dataset.k]=a.value;save()}});
+$$("section[id]",art).forEach(sec=>{if(sec.id==="kiem-tra"||sec.id==="ghi-chu")return;const b=document.createElement("button");b.className="secdone";const link=$$(".toc a").find(a=>a.hash==="#"+sec.id);const set=()=>{const on=st.sec&&st.sec[sec.id];b.classList.toggle("on",!!on);b.textContent=on?"✓ Đã học phần này":"Đánh dấu đã học phần này";link&&link.classList.toggle("learned",!!on)};b.onclick=()=>{st.sec=st.sec||{};st.sec[sec.id]=!st.sec[sec.id];save();set()};set();sec.append(b)})})();
+
+/* giọng đọc tiếng Trung (giống bài HSK2): chọn giọng zh-CN tốt nhất của trình duyệt, nhấn vào chữ Hán trong bảng từ vựng hoặc đoạn song ngữ để nghe */
+(()=>{if(!("speechSynthesis"in window))return;let voices=[],female=[],cur=null;
+const gender=n=>/Yunxi|Yunjian|Yunyang|Yunxia|Yunhao|Kangkang|Li-?mu/i.test(n)?"M":/Xiaoxiao|Xiaoyi|Xiaobei|Xiaoni|Xiaohan|Xiaomeng|Xiaomo|Xiaoxuan|Xiaorui|Xiaoshuang|Huihui|Yaoyao|Ting-?ting|Mei-?jia|Yu-?shu|Lili|Google|普通话/i.test(n)?"F":"";
+const load=()=>{voices=speechSynthesis.getVoices().filter(v=>/^zh[-_]CN/i.test(v.lang)||/Mandarin|普通话|Putonghua/i.test(v.name));
+ const rank=v=>{const n=v.name;let s=0;if(/Xiaoxiao/i.test(n))s+=100;else if(/Yunxi/i.test(n))s+=100;else if(/Xiaoyi|Yunjian|Yunyang|Yunxia/i.test(n))s+=90;if(/Natural|Online/i.test(n))s+=60;if(/Google/i.test(n))s+=50;if(/Premium|Enhanced|Siri/i.test(n))s+=40;if(/Tingting|Ting-Ting|Meijia/i.test(n))s+=20;if(!v.localService)s+=5;if(/Kangkang|Yaoyao|Huihui|Lili/i.test(n))s-=30;return s};
+ voices.sort((a,b)=>rank(b)-rank(a));female=voices.filter(v=>gender(v.name)==="F");if(!female.length)female=voices.filter(v=>gender(v.name)==="");cur=female[0]||voices[0]||null};
+speechSynthesis.onvoiceschanged=load;load();setTimeout(load,150);
+let tip;const toast=m=>{if(!tip){tip=document.createElement("div");tip.setAttribute("role","status");tip.style.cssText="position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:99;background:#143F4F;color:#fff6e0;padding:9px 16px;border-radius:999px;font:600 13px 'Be Vietnam Pro',sans-serif;box-shadow:0 10px 24px -10px rgba(0,0,0,.5);transition:opacity .2s;opacity:0;pointer-events:none";document.body.append(tip)}tip.textContent=m;tip.style.opacity=1;clearTimeout(tip._t);tip._t=setTimeout(()=>tip.style.opacity=0,2600)};
+let cnt=0;
+window.civSpeak=(text,rate,el)=>{const s=(text||"").replace(/\s*[（(][^)）]*[)）]/g,"").replace(/\s*[\/／].*$/,"").trim();if(!/[㐀-鿿]/.test(s))return;
+ speechSynthesis.cancel();$$(".speaking").forEach(x=>x.classList.remove("speaking"));
+ const u=new SpeechSynthesisUtterance(s);u.lang="zh-CN";u.rate=rate||.85;if(cur)u.voice=cur;
+ if(!voices.length&&++cnt<2)toast("Trình duyệt chưa có giọng tiếng Trung, Meow dùng giọng mặc định nha");
+ if(el){el.classList.add("speaking");u.onend=u.onerror=()=>el.classList.remove("speaking")}
+ speechSynthesis.speak(u)};
+$$(".vocab td.hz").forEach(td=>{const txt=td.textContent;if(!/[㐀-鿿]/.test(txt))return;td.tabIndex=0;td.setAttribute("role","button");td.setAttribute("aria-label","Nghe phát âm: "+txt);td.title="Bấm để nghe";
+ const go=()=>civSpeak(txt,.8,td);td.onclick=go;td.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}});
+$$(".bi .bz").forEach(p=>{const b=document.createElement("button");b.type="button";b.className="say";b.setAttribute("aria-label","Nghe đoạn này");b.title="Nghe đoạn này";b.textContent="🔊";const txt=p.textContent;b.onclick=()=>civSpeak(txt,.82,b);p.append(b)});
+addEventListener("pagehide",()=>speechSynthesis.cancel())})();
 /* hoàn thành */
 const btn=$("#done"),set=()=>{const d=isDone(slug);btn.classList.toggle("done",d);btn.textContent=d?"✓ Đã hoàn thành bài này":"Đánh dấu đã đọc xong"};
 btn.onclick=()=>{try{LS.setItem(KEY,isDone(slug)?"0":"1")}catch(e){}set()};set();

@@ -126,8 +126,8 @@ figcaption:empty{display:none}
 .vocab tr:nth-child(even) td{background:#fbf3df}
 .vocab tr:hover td{background:#f6e7c0}
 .vocab td.hz{font:700 1.6rem/1.2 var(--hz);color:var(--seal);white-space:nowrap;cursor:pointer;position:relative;width:1%}
-.vocab td.hz:after{content:"🔊";font-size:.7rem;margin-left:8px;opacity:0;transition:.15s;vertical-align:middle}
-.vocab tr:hover td.hz:after{opacity:.55}
+.vocab td.hz:after{content:"🔊";font-size:.7rem;margin-left:8px;opacity:.4;transition:.15s;vertical-align:middle}
+.vocab tr:hover td.hz:after,.vocab td.hz:focus-visible:after,.vocab td.hz.speaking:after{opacity:1}.vocab td.hz.speaking{color:#d6453a}
 .vocab td:nth-child(2){font-style:italic;color:var(--jade);font-weight:600;white-space:nowrap}
 @media(max-width:560px){.vocab{font-size:.9rem}.vocab td,.vocab th{padding:9px 10px}.vocab td.hz{font-size:1.3rem}}
 
@@ -264,3 +264,30 @@ details.ex summary:before{content:"▸ ";color:var(--red)}
 details.ex[open] summary:before{content:"▾ "}
 details.ex>p,details.ex>ol{margin:0;padding:2px 18px 14px 36px}
 details.ex>p{padding-left:18px}
+
+/* ===== Song ngữ Trung – pinyin – Việt (bài 28) ===== */
+.bi{margin:1.1rem 0;padding:14px 18px 12px;background:var(--card);border:1px solid var(--line-2);border-left:4px solid #d98ba5;border-radius:3px 10px 10px 3px}
+.bi p{margin:0}
+.bi .bz{font:600 1.22rem/1.95 var(--hz);color:var(--ink);letter-spacing:.02em}
+.bi .bp{margin-top:6px;font:italic 500 .93rem/1.7 var(--ui);color:var(--jade)}
+.bi .bv{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);font:400 1rem/1.75 "Source Serif 4",var(--ui);color:var(--ink-2)}
+.no-py .bi .bp{display:none}.no-vi .bi .bv{display:none}.no-py .bi .bv,.no-vi .bi .bv{margin-top:0}
+mark.kw{background:linear-gradient(transparent 55%,#ffd9e3 55%);color:inherit;padding:0 1px;border-radius:2px}
+.no-kw mark.kw{background:none}
+.bi-bar{position:sticky;top:8px;z-index:20;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 1.2rem;padding:8px 12px;background:rgba(255,250,240,.94);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:999px;box-shadow:0 10px 24px -18px rgba(20,63,79,.6);font:600 12.5px var(--ui)}
+.bi-bar b{color:var(--muted);letter-spacing:.08em;text-transform:uppercase;font-size:11px;margin-right:2px}
+.bi-bar button{cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink-2);padding:5px 12px;border-radius:999px;font:600 12.5px var(--ui)}
+.bi-bar button[aria-pressed=true]{background:#f7c4d2;border-color:#e58aa4;color:#7a1f3a}
+.item h4{margin:1.1rem 0 -.4rem;font:700 1.05rem var(--hz);color:var(--seal)}
+.qa{margin:1.6rem 0;padding:16px 18px;background:#fff7f9;border:1px solid #f0cdd7;border-radius:14px}
+.qa h3{display:flex;align-items:center;gap:10px;margin:0 0 .4rem;font:700 .8rem var(--ui);letter-spacing:.1em;text-transform:uppercase;color:#a0405c}
+.qa h3 .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#f7c4d2;color:#7a1f3a;font-size:.85rem}
+.qa .qbox{border-left-color:#a0405c;background:#fff}
+.qa .own-l{display:block;margin:.6rem 0;font:600 .85rem var(--ui);color:#a0405c}
+.qa textarea.own{display:block;width:100%;margin-top:6px;padding:10px 12px;border:1px dashed #e58aa4;border-radius:10px;background:#fffdfb;font:500 1.05rem/1.7 var(--hz);color:var(--ink);resize:vertical;box-sizing:border-box}
+.secdone{display:block;margin:1.4rem 0 0 auto;cursor:pointer;border:1px solid #e58aa4;background:#fff;color:#a0405c;padding:7px 16px;border-radius:999px;font:700 12.5px var(--ui)}
+.secdone.on{background:#f7c4d2;color:#7a1f3a}
+.toc a.learned:after{content:" ✓";color:#c8506a}
+@media (max-width:640px){.bi{padding:12px 12px 10px}.bi .bz{font-size:1.1rem}.bi-bar{border-radius:14px}}
+
+.bi .bz .say{margin-left:8px;cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:999px;padding:1px 8px;font-size:.8rem;line-height:1.6;vertical-align:middle;opacity:.65}.bi .bz .say:hover,.bi .bz .say.speaking{opacity:1;background:#f7c4d2;border-color:#e58aa4}
