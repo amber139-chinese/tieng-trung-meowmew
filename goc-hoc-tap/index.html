@@ -54,6 +54,7 @@ body.hideui .peek{display:block}
 @media(max-width:640px){.dock .main{gap:8px}.dock .main .vol{order:3;flex:1 1 100%}.dock .main .big{order:1}.dock .main #moreBtn{order:2}.dock .main .clock{order:4}.title{top:calc(64px + env(safe-area-inset-top))}.dock{padding:12px;gap:10px}.big{min-width:0;flex:1}input[type=range]{width:100px}.clock{margin-left:0;width:100%;text-align:left}.lab{min-width:100%}.pxb{font-size:18px;padding:8px 10px 7px}}
 @media(prefers-reduced-motion:reduce){.dock,.top,.title{transition:none}}
 .sr{position:absolute;left:-9999px}
+details.rooms{position:relative}details.rooms summary{list-style:none}details.rooms summary::-webkit-details-marker{display:none}.rooms .list{position:absolute;left:0;top:calc(100% + 12px);background:var(--panel);box-shadow:0 0 0 3px var(--line),5px 5px 0 3px rgba(0,0,0,.4);padding:8px;display:grid;gap:6px;min-width:250px;z-index:20}.rooms .list a{display:block;text-align:left;white-space:nowrap}.rooms .list a[aria-current=page]{background:var(--rose);color:#3a0f24}
 </style>
 </head>
 <body>
@@ -62,9 +63,7 @@ body.hideui .peek{display:block}
 
 <header class="top">
   <a class="pxb" href="../index.html">← Meow Meow</a>
-  <a class="pxb" href="quan-cafe/">☕ Quán cà phê</a>
-  <a class="pxb" href="tau-dem/">🚂 Chuyến tàu</a>
-  <a class="pxb" href="ban-lam-viec/">💻 Bàn làm việc</a>
+  <details class="rooms"><summary class="pxb">☰ Chọn góc</summary><div class="list"><a class="pxb" href="./" aria-current="page">🌧 Phòng học đêm mưa</a><a class="pxb" href="quan-cafe/">☕ Quán cà phê ngày mưa</a><a class="pxb" href="tau-dem/">🚂 Chuyến tàu đêm</a><a class="pxb" href="ban-lam-viec/">💻 Bàn làm việc</a><a class="pxb" href="bien-hoang-hon/">🌴 Hiên nhà bên biển</a><a class="pxb" href="nui-rung/">🌲 Núi rừng sương mù</a><a class="pxb" href="canh-dong-hoa/">🌼 Cánh đồng hoa</a><a class="pxb" href="tuyet-thang-gieng/">❄️ Căn nhà tuyết tháng Giêng</a></div></details>
   <span class="sp"></span>
   <button class="pxb" id="fx" aria-pressed="true" title="Bật/tắt hiệu ứng màn hình cũ">CRT</button>
   <button class="pxb" id="fs" title="Toàn màn hình (F)">Toàn màn hình</button>
@@ -441,5 +440,6 @@ setMood(MOODS[hm] ? hm : "night");
 requestAnimationFrame(frame);
 })();
 </script>
+<script>document.addEventListener("click",e=>{const d=document.querySelector("details.rooms");if(d&&!d.contains(e.target))d.open=false})</script>
 </body>
 </html>
