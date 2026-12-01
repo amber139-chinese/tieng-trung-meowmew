@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài 10 · Bài tập HSK2 · Meow Meow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+<script>document.write('<link rel="stylesheet" href="assets/hsk-sbt.css?t='+Date.now()+'">')</script>
+</head>
+<body>
+
+<script>document.write('<script src="assets/hsk-config.js?t='+Date.now()+'"><\/script>')</script>
+<script>
+/* HSK2 · Bài 10 — nguồn: Sổ tay học và luyện tập New HSK 2, 模拟测练 */
+var IMG="img/bai10/";
+function pic(k,txt){return {k:k,html:'<span class="zh">'+k+(txt?'　'+txt:'')+'</span>'}}
+function t3(a){return a.map(function(x){return {k:x[0],html:'<span class="py">'+x[1]+'</span><span class="zh">'+x[0]+'　'+x[2]+'</span><span class="vi">'+x[3]+'</span>'}})}
+function sent(a){return a.map(function(x){return {k:x[0],html:'<span class="py">'+x[1]+'</span><span class="zh">'+x[0]+'　'+x[2]+'</span>'}})}
+function q(py,zh,vi){return '<span class="py">'+py+'</span><span class="zh">'+zh+'</span>'+(vi?'<span class="vi">'+vi+'</span>':'')}
+var ABC=[pic("A"),pic("B"),pic("C")], ABCD=[pic("A"),pic("B"),pic("C"),pic("D")];
+
+
+var BANK5=[pic("A"),pic("B"),pic("C"),pic("D"),pic("E")];
+
+
+
+window.LESSON={n:10,zh:"就要考试了",vi:"Sắp thi rồi",sections:[
+
+{zh:"一、字词拓展",vi:"Mở rộng từ ngữ",parts:[
+ {num:1,id:"B10.1",type:"fill",zh:"做一做。使用所学新词完成句子。 说错　门后　汉字本",vi:"Dùng các từ mới đã học (说错 shuōcuò / 门后 ménhòu / 汉字本 hànzìběn) để hoàn thành câu.",items:[{"pre": "你看见我的（", "post": "）了吗？"}, {"pre": "考试一点开始，不是七点，她（", "post": "）了。"}, {"pre": "篮球在（", "post": "），你别忘了拿。"}]}
+]},
+
+{zh:"二、听力 · 第一部分",vi:"Phần nghe · Phần 1 (Câu 1–3)",audio:"听力",track:"10-1",parts:[
+ {num:2,id:"B10.2",type:"choice",zh:"第1—3题：听一句话，选择正确图片。每题听两次。",vi:"Câu 1–3: Nghe một câu và chọn hình ảnh phù hợp. Mỗi câu nghe hai lần. Ví dụ: Wǒ měitiān zuò gōngjiāochē qù shàngbān（我每天坐公交车去上班）→ A ✓",
+  items:[1,2,3].map(function(i){return {num:i,img:IMG+"nghe1_"+i+".jpg",opts:ABC}})}
+]},
+
+{zh:"二、听力 · 第二部分",vi:"Phần nghe · Phần 2 (Câu 4–6)",audio:"听力",track:"10-2",parts:[
+ {num:3,id:"B10.3",type:"choice",zh:"第4—6题：听对话，选择最匹配的图片。每题听两次。",vi:"Câu 4–6: Nghe hội thoại và chọn hình ảnh phù hợp nhất. Mỗi câu nghe hai lần. Ví dụ: Nǐ xǐhuan shénme yùndòng?（你喜欢什么运动？）— Wǒ zuì xǐhuan tī zúqiú（我最喜欢踢足球）→ D ✓",
+  items:[4,5,6].map(function(i){return {num:i,img:IMG+"nghe2_ABCD.jpg",opts:ABCD}})}
+]},
+
+{zh:"二、听力 · 第三部分",vi:"Phần nghe · Phần 3 (Câu 7–10)",audio:"听力",track:"10-3",parts:[
+ {num:4,id:"B10.4",type:"choice",zh:"第7—10题：听对话，选择正确答案。每题听两次。",vi:"Câu 7–10: Nghe hội thoại và chọn đáp án đúng. Mỗi câu nghe hai lần. Ví dụ: Nǚ de yào xiě shénme?（女的要写什么？）→ A 姓名 (họ tên) ✓",
+  items:[
+   {num:7,opts:t3([["A", "shuǐ", "水", "nước"], ["B", "nǎichá", "奶茶", "trà sữa"], ["C", "kāfēi", "咖啡", "cà phê"]])},{num:8,opts:t3([["A", "Xiǎoyǔ de tóngxué", "小雨的同学", "bạn học của Tiểu Vũ"], ["B", "Xiǎoyǔ de gēge", "小雨的哥哥", "anh trai của Tiểu Vũ"], ["C", "Xiǎoyǔ de nánpéngyou", "小雨的男朋友", "bạn trai của Tiểu Vũ"]])},{num:9,opts:t3([["A", "shūbāo lǐ", "书包里", "trong cặp sách"], ["B", "zhuōzi shang", "桌子上", "trên bàn"], ["C", "yǐzi xiàmiàn", "椅子下面", "dưới ghế"]])},{num:10,opts:t3([["A", "kàn shū", "看书", "đọc sách"], ["B", "chūqù wán", "出去玩", "ra ngoài chơi"], ["C", "zài jiā xiūxi", "在家休息", "ở nhà nghỉ ngơi"]])}]}
+]},
+
+{zh:"三、阅读 · 第一部分",vi:"Phần đọc · Phần 1 (Câu 11–13)",parts:[
+ {num:5,id:"B10.5",type:"choice",zh:"第11—13题：选择与句子最匹配的图片。",vi:"Câu 11–13: Chọn hình ảnh phù hợp nhất với câu. Ví dụ: Měi gè Xīngqīliù, wǒ dōu qù dǎ lánqiú（每个星期六，我都去打篮球）→ D ✓",
+  items:[
+   {num:11,q:q("Jiù yào kāixué le, jīntiān wǒ qù mǎile yí gè xīn shūbāo.","就要开学了，今天我去买了一个新书包。"),img:IMG+"doc1_ABCD.jpg",opts:ABCD},{num:12,q:q("Qǐng bāng wǒ ná yíxià běnzi.","请帮我拿一下本子。"),img:IMG+"doc1_ABCD.jpg",opts:ABCD},{num:13,q:q("Zhè cì kǎoshì wǒ kǎo de fēicháng hǎo.","这次考试我考得非常好。"),img:IMG+"doc1_ABCD.jpg",opts:ABCD}]}
+]},
+
+{zh:"三、阅读 · 第二部分",vi:"Phần đọc · Phần 2 (Câu 14–17)",parts:[
+ {num:6,id:"B10.6",type:"fill",zh:"第14—17题：选词填空。 A 题　B 考试　C 本子　D 后面　E 完",vi:"Câu 14–17: Chọn từ thích hợp điền vào chỗ trống. Từ cho sẵn: A 题 (tí) · B 考试 (kǎoshì) · C 本子 (běnzi) · D 后面 (hòumiàn) · E 完 (wán). Ví dụ: 题太多了，所以我没做（E 完）。",
+  items:[{"pre": "14. 这个（", "post": "）你做错了，再看一下。"}, {"pre": "15. 这是你的（", "post": "）吧？上边有你的名字。"}, {"pre": "16. 女：这次（", "post": "）你考得怎么样？　男：这次比上次好。"}, {"pre": "17. 男：小红坐在哪儿？　女：她个子比我高，坐在我（", "post": "）。"}]}
+]},
+
+{zh:"三、阅读 · 第三部分",vi:"Phần đọc · Phần 3 (Câu 18–21)",parts:[
+ {num:7,id:"B10.7",type:"choice",zh:"第18—21题：匹配句子。",vi:"Câu 18–21: Nối câu. Ví dụ: Qǐngwèn Lǐ lǎoshī zài ma?（请问李老师在吗？）→ E ✓ (他出去了，一会儿就回来。)",
+  items:(function(){
+   var O=[["A", "Wǒ èrshíliù hào huíqù.", "我26号回去。"], ["B", "Wǒ yě bù zhīdào, nǐ qù wènwen lǎoshī ba.", "我也不知道，你去问问老师吧。"], ["C", "Dōu bú shì, shì wǒ zìjǐ.", "都不是，是我自己。"], ["D", "Bié qù le, wǒ yǒu liǎng gè běnzi, gěi nǐ yí gè.", "别去了，我有两个本子，给你一个。"], ["E", "Tā chūqù le, yíhuìr jiù huílái.", "他出去了，一会儿就回来。"]];
+   return [{num:18,q:q("Shéi bāng nǐ zhǔnbèi de huàbǐ? Shì bàba háishi māma?","谁帮你准备的画笔？是爸爸还是妈妈？"),opts:sent(O)},{num:19,q:q("Nǐ kàn, zhège tí zuòduìle háishi zuòcuò le?","你看，这个题做对了还是做错了？"),opts:sent(O)},{num:20,q:q("Wǒ wàngle ná běnzi, xiànzài qù shāngdiàn mǎi yí gè.","我忘了拿本子，现在去商店买一个。"),opts:sent(O)},{num:21,q:q("Kuàiyào kāixué le, nǐ shénme shíhou huílái?","快要开学了，你什么时候回来？"),opts:sent(O)}]})()}
+]},
+
+{zh:"三、阅读 · 第四部分",vi:"Phần đọc · Phần 4 (Câu 22–24)",parts:[
+ {num:8,id:"B10.8",type:"choice",zh:"第22—24题：选择正确答案。",vi:"Câu 22–24: Chọn đáp án đúng. Ví dụ: 我爱跳舞，但跳得不太好。★他：B 喜欢跳舞 ✓",
+  items:[
+   {num:22,q:q("Nǚ'ér yǐjīng shàng xiǎoxué le, tā xuéxí búcuò, tā de běnzi wǒ kànguo, cuò tí bù duō, zì xiě de yě hěn hǎo.","女儿已经上小学了，她学习不错，她的本子我看过，错题不多，字写得也很好。")+q("Nǚ'ér xiànzài:","★女儿现在："),opts:t3([["A", "hěn shǎo xiě zì", "很少写字", "rất ít viết chữ"], ["B", "shì xiǎoxuéshēng", "是小学生", "là học sinh tiểu học"], ["C", "méiyǒu běnzi", "没有本子", "không có vở"]])},{num:23,q:q("Hái yǒu yí gè xīngqī yéye jiù yào guò shēngrì le. Bàba xiǎng qù fànguǎn gěi yéye guò shēngrì, dànshì yéye juéde fànguǎn de cài méiyǒu jiā lǐ de hǎochī, suǒyǐ jīnnián háishi zài jiā lǐ guò.","还有一个星期爷爷就要过生日了。爸爸想去饭馆给爷爷过生日，但是爷爷觉得饭馆的菜没有家里的好吃，所以今年还是在家里过。")+q("Yéye yào zài jiā lǐ guò shēngrì, yīnwèi:","★爷爷要在家里过生日，因为："),opts:t3([["A", "fànguǎn rén tài duō", "饭馆人太多", "nhà hàng quá đông"], ["B", "bàba bú qù fànguǎn", "爸爸不去饭馆", "bố không đi nhà hàng"], ["C", "jiā lǐ de cài hǎochī", "家里的菜好吃", "đồ ăn ở nhà ngon"]])},{num:24,q:q("Jiù yào kāixué le, érzi de bǐ, běnzi shénmede dōu méiyǒu zhǔnbèi hǎo. Wǒ zài wǎngshang kànle kàn, wǎngshang yǒu hěn duō, jīntiān mǎiwán, míngtiān jiù néng sòngdào jiā, zhēn búcuò!","就要开学了，儿子的笔、本子什么的都没有准备好。我在网上看了看，网上有很多，今天买完，明天就能送到家，真不错！")+q("Tā zài wǎngshang gěi érzi mǎi shénme?","★他在网上给儿子买什么？"),opts:t3([["A", "bǐ", "笔", "bút"], ["B", "yīfu", "衣服", "quần áo"], ["C", "diànyǐngpiào", "电影票", "vé xem phim"]])}]}
+]},
+
+{zh:"四、书写 · 第一部分",vi:"Phần viết · Phần 1 (Câu 25–27)",parts:[
+ {num:9,id:"B10.9",type:"choice",zh:"第25—27题：根据部件组字。 A 是　B 钅　C ⺮　D 十",vi:"Câu 25–27: Ghép các bộ kiện tạo thành chữ Hán hoàn chỉnh. Ví dụ: 什 → bộ kiện còn thiếu là D (十) ✓",
+  items:[25,26,27].map(function(i){return {num:i,img:IMG+"viet10_"+i+".jpg",opts:[pic("A","是"),pic("B","钅"),pic("C","⺮"),pic("D","十")]}})}
+]},
+
+{zh:"四、书写 · 第二部分",vi:"Phần viết · Phần 2 (Câu 28–30)",parts:[
+ {num:10,id:"B10.10",type:"fill",zh:"第28—30题：根据拼音写汉字。",vi:"Câu 28–30: Viết chữ Hán dựa vào phiên âm trong ngoặc【】. Ví dụ: Nǐ xiǎng hē chá hái【shì】hē kāfēi? → 你想喝茶还（是）喝咖啡？",
+  items:[{"pre": "28. 你的书包在门【hòu】", "post": "面呢。"}, {"pre": "29. 我们明天就要开【xué】", "post": "了。"}, {"pre": "30. 这个【cí】", "post": "写得对还是错？"}]}
+]}
+
+]};
+
+/* ===== ĐÁP ÁN (nghe: theo 听力材料; đọc/viết: tự giải) và LỜI THOẠI ===== */
+var ANS={"B10.1": [["汉字本"], ["说错"], ["门后"]], "B10.2": ["C", "C", "B"], "B10.3": ["A", "C", "B"], "B10.4": ["A", "B", "C", "C"], "B10.5": ["C", "A", "B"], "B10.6": [["题", "A"], ["本子", "C"], ["考试", "B"], ["后面", "D"]], "B10.7": ["C", "B", "D", "A"], "B10.8": ["B", "C", "A"], "B10.9": ["B", "A", "C"], "B10.10": [["后"], ["学"], ["词"]]};
+var TR={"B10.2": ["小猫在门后面，你看见了吗？", "学生们在教室里考试，你现在别进去。", "这次考试，她是第一名。"], "B10.3": ["女：你吃包子还是饺子？<br>男：包子好吃，吃包子吧。", "男：快要到家了，你别睡了。<br>女：这么快啊！", "女：我还不知道你的手机号呢。<br>男：我给你写在本子上吧。"], "B10.4": ["女：你喝奶茶还是咖啡？<br>男：我都不想喝，给我杯水吧。<br>问：男的要喝什么？ → 水", "男：小雨，这个男孩儿是你同学还是你男朋友？<br>女：都不是，他是我哥哥。<br>问：那个男孩儿是谁？ → 小雨的哥哥", "女：我的本子你看见了吗？<br>男：没在书包里吗？<br>女：没有，桌子上也没有，你帮我找找。<br>男：找到了，在椅子下面。<br>问：本子在哪儿？ → 椅子下面", "男：就要考试了，你准备得怎么样？<br>女：还可以吧，这几天我再好好看看书。<br>男：考完就没事了，你想去哪儿玩啊？<br>女：不出去玩了，准备考试太累了，就在家休息休息。<br>问：考试后女的要做什么？ → 在家休息"]};
+for(var si=0;si<LESSON.sections.length;si++)LESSON.sections[si].parts.forEach(function(p){
+ (p.items||[]).forEach(function(it,i){var a=ANS[p.id];if(a){it.ans=a[i];if(typeof it.ans==="object"&&it.ans.length===1)it.ans=it.ans[0]}
+  if(TR[p.id])it.tr=TR[p.id][i]})});
+</script>
+<script>document.write('<script src="assets/hsk-sbt.js?t='+Date.now()+'"><\/script>')</script><script defer src="/meow-cat.js" data-standalone></script>
+</body></html>
