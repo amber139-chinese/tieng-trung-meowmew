@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script>document.documentElement.classList.add('js')</script>
   <link rel="manifest" href="manifest.webmanifest">
-  <meta name="theme-color" content="#143F4F">
+  <meta name="theme-color" content="#FFDF75">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -41,7 +41,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600;700;900&family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..700&display=swap" rel="stylesheet">
   <style>
     :root{
       --brand:#2E8AA3;--brand-2:#58B4C8;--brand-dark:#1F6479;--deep:#143F4F;--deep-2:#0E2F3C;
@@ -433,6 +433,186 @@
       .mobile-nav-inner{grid-template-columns:1fr}
       .brand-title{font-size:.72rem}
     }
+
+    /* =====================================================================
+       GIAO DIỆN MỚI — ấm, mềm, bo tròn (phong cách Lofi Study) · không đụng tới tem thư / album tem / cửa sổ tem
+       ===================================================================== */
+    :root{
+      --l-bg:#FFFBEF;--l-cream:#FFF3CF;--l-yellow:#FFDF75;--l-yellow-2:#FFE79A;--l-peach:#FFD6BD;--l-mint:#CFEBDB;--l-lav:#E0DAF8;
+      --l-ink:#2B2218;--l-body:#6A5D4C;--l-mute:#9A8C78;--l-line:#F0E3BC;--l-coral:#EF6A4C;
+      --l-head:"Fraunces","Noto Serif SC",Georgia,serif;
+      --l-shadow:0 18px 44px rgba(120,86,20,.12);
+    }
+    body{background:var(--l-bg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+    ::selection{background:var(--l-yellow);color:var(--l-ink)}
+
+    /* ---- Thanh đầu trang + menu sổ xuống ---- */
+    .topbar{background:rgba(255,251,239,.88);border-bottom:1px solid var(--l-line);backdrop-filter:saturate(1.4) blur(16px);-webkit-backdrop-filter:saturate(1.4) blur(16px);transition:box-shadow .2s}
+    .topbar.is-scrolled{box-shadow:0 10px 30px rgba(120,86,20,.10)}
+    .topbar-inner{position:relative;min-height:70px}
+    .logo-mark{width:42px;height:42px;border-radius:14px;background:var(--l-coral);box-shadow:0 8px 18px rgba(239,106,76,.30);font-size:20px}
+    .brand-title{font-size:.78rem;letter-spacing:.1em;color:var(--l-ink)}
+    .brand-cn{color:var(--l-body);letter-spacing:.06em}
+    .topbar-actions{display:flex;align-items:center;gap:10px}
+    .btn-login{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border:1.5px solid var(--l-line);border-radius:999px;background:#fff;color:var(--l-ink);font-weight:700;font-size:.9rem;text-decoration:none;transition:.15s}
+    .btn-login:hover{border-color:var(--l-ink);background:var(--l-cream)}
+    .menu-btn{display:inline-flex;align-items:center;gap:11px;min-height:44px;padding:0 20px 0 17px;border:1.5px solid var(--l-ink);border-radius:999px;background:var(--l-ink);color:#fff;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;transition:background .15s,color .15s}
+    .menu-btn:hover{background:#43362A}
+    .menu-btn[aria-expanded="true"]{background:var(--l-yellow);border-color:var(--l-yellow);color:var(--l-ink)}
+    .menu-btn:focus-visible,.btn-login:focus-visible,.menu-panel a:focus-visible{outline:3px solid var(--l-ink);outline-offset:3px}
+    .menu-ico{position:relative;display:inline-block;width:18px;height:14px}
+    .menu-ico i{position:absolute;left:0;width:18px;height:2px;border-radius:2px;background:currentColor;transition:transform .22s,opacity .16s,top .22s}
+    .menu-ico i:nth-child(1){top:0}.menu-ico i:nth-child(2){top:6px}.menu-ico i:nth-child(3){top:12px}
+    .menu-btn[aria-expanded="true"] .menu-ico i:nth-child(1){top:6px;transform:rotate(45deg)}
+    .menu-btn[aria-expanded="true"] .menu-ico i:nth-child(2){opacity:0}
+    .menu-btn[aria-expanded="true"] .menu-ico i:nth-child(3){top:6px;transform:rotate(-45deg)}
+    .menu-scrim{position:fixed;inset:0;z-index:45;background:rgba(43,34,24,.28);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+    .menu-scrim.is-open{opacity:1;visibility:visible}
+    .menu-panel{position:absolute;right:0;top:calc(100% + 10px);width:330px;max-height:calc(100dvh - 96px);overflow-y:auto;overscroll-behavior:contain;background:#fff;border:1px solid var(--l-line);border-radius:26px;box-shadow:0 28px 64px rgba(90,60,10,.22);padding:10px 10px 12px;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .18s,transform .18s,visibility .18s;z-index:60}
+    .menu-panel.is-open{opacity:1;visibility:visible;transform:none}
+    .menu-group+.menu-group{margin-top:6px;padding-top:4px;border-top:1px solid var(--l-line)}
+    .menu-title{margin:10px 14px 4px;font-size:.68rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--l-mute)}
+    .menu-panel a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;border-radius:16px;text-decoration:none;color:var(--l-ink);font-weight:700;font-size:.94rem;transition:background .12s,color .12s}
+    .menu-panel a:after{content:"›";font-size:1.2rem;line-height:1;color:var(--l-mute);transition:transform .12s,color .12s}
+    .menu-panel a:hover{background:var(--l-cream);color:var(--l-ink)}
+    .menu-panel a:hover:after{color:var(--l-ink);transform:translateX(3px)}
+    .menu-panel .menu-login{display:none;margin-top:6px;justify-content:center;background:var(--l-ink);color:#fff;border-radius:999px}
+    .menu-panel .menu-login:after{content:none}
+    .menu-panel .menu-login:hover{background:#43362A;color:#fff}
+    @media(max-width:620px){
+      .btn-login{display:none}
+      .menu-panel .menu-login{display:flex}
+      .menu-panel{position:fixed;left:12px;right:12px;top:76px;width:auto}
+      .brand-title{font-size:.7rem}
+    }
+
+    /* ---- Nút ---- */
+    .btn{border-radius:999px;min-height:50px;font-weight:700}
+    .btn-primary{background:var(--l-ink);border-color:var(--l-ink);color:#fff;box-shadow:0 12px 24px rgba(43,34,24,.20)}
+    .btn-primary:hover{background:#43362A;border-color:#43362A;transform:translateY(-2px)}
+    .btn-ghost{background:rgba(255,255,255,.6);border-color:var(--l-ink);color:var(--l-ink)}
+    .btn-ghost:hover{background:#fff}
+    .hero .btn-primary{background:var(--l-ink);border-color:var(--l-ink);color:#fff}
+
+    /* ---- Hero: kem ấm + đốm màu ---- */
+    .hero{color:var(--l-ink);background:
+      radial-gradient(520px 420px at 92% 6%,rgba(255,223,117,.75),transparent 70%),
+      radial-gradient(460px 380px at 4% 70%,rgba(255,214,189,.70),transparent 70%),
+      radial-gradient(380px 300px at 55% 100%,rgba(207,235,219,.65),transparent 70%),
+      var(--l-bg)}
+    .hero:before{color:rgba(43,34,24,.045)}
+    .hero:after{background-image:radial-gradient(rgba(154,115,30,.16) 1.2px,transparent 1.4px)}
+    .hero-kicker{border-radius:999px;background:var(--l-yellow);border:0;color:var(--l-ink);letter-spacing:.16em;font-size:.76rem;padding:8px 18px}
+    .hero h1{font-family:var(--l-head);font-weight:600;letter-spacing:-.02em;line-height:1.14;color:var(--l-ink)}
+    .hero-brand-name{color:var(--l-body);letter-spacing:.2em;font-weight:700}
+    .hl{font-style:italic;font-weight:600;color:var(--l-ink);background:linear-gradient(transparent 62%,var(--l-yellow) 62%,var(--l-yellow) 92%,transparent 92%);box-shadow:none}
+    .hv-card{border-radius:26px;box-shadow:var(--l-shadow);border:1px solid rgba(240,227,188,.9)}
+    .hv-card .py{color:var(--l-body)}
+    .hv-main{background:linear-gradient(160deg,#fff,var(--l-cream));border-radius:36px}
+    .hv-main .hz{color:var(--l-ink)}
+    .hv-main:before{border:1.5px dashed rgba(200,150,40,.7);border-radius:26px}
+    .seal{border-radius:20px;background:var(--l-coral);box-shadow:0 14px 28px rgba(239,106,76,.35)}
+
+    /* ---- Dải chữ chạy ---- */
+    .marquee{margin-top:56px;overflow:hidden;background:var(--l-yellow);border-block:1px solid rgba(43,34,24,.10);transform:rotate(-1deg);width:104%;margin-left:-2%}
+    .marquee-track{display:flex;gap:28px;width:max-content;padding:14px 0;animation:mq 34s linear infinite}
+    .marquee span{font-family:var(--l-head);font-style:italic;font-weight:600;font-size:1.35rem;color:var(--l-ink);white-space:nowrap}
+    .marquee i{font-style:normal;color:var(--l-ink);opacity:.55}
+    @keyframes mq{to{transform:translateX(-50%)}}
+    @media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
+
+    /* ---- Tiêu đề mục ---- */
+    .section{padding:96px 0 8px}
+    .section .section-kicker,.banner .section-kicker,.notice-card .section-kicker,.teacher-card .section-kicker{font-size:.76rem;letter-spacing:.16em;font-weight:800;color:var(--l-body)}
+    .section .section-kicker:before,.banner .section-kicker:before,.notice-card .section-kicker:before,.teacher-card .section-kicker:before{width:26px;height:3px;border-radius:3px;background:var(--l-coral)}
+    .section h2{font-family:var(--l-head);font-weight:600;color:var(--l-ink);letter-spacing:-.02em;line-height:1.15}
+    .section h2 em{font-style:italic;font-weight:600;background:linear-gradient(transparent 64%,var(--l-yellow) 64%,var(--l-yellow) 92%,transparent 92%)}
+    .section-head p{color:var(--l-body)}
+
+    /* ---- Thẻ nổi bật (bento) ---- */
+    .feature-item{border-radius:32px;border:0;box-shadow:none;padding-top:34px}
+    .feature-item:nth-child(1){background:var(--l-yellow-2)}
+    .feature-item:nth-child(2){background:var(--l-mint)}
+    .feature-item:nth-child(3){background:var(--l-peach)}
+    .feature-item:hover{transform:translateY(-5px) rotate(-.4deg);box-shadow:var(--l-shadow)}
+    .feature-item:before{font-family:var(--l-head);font-style:italic;font-weight:600;color:rgba(43,34,24,.12)}
+    .feature-item:after{background:var(--l-ink);height:0}
+    .feature-item b{font-family:var(--l-head);font-weight:600;font-size:1.4rem;color:var(--l-ink)}
+    .feature-item p{color:#4F4333}
+
+    .quote-card,.teacher-card{border-radius:32px;border:0;box-shadow:none}
+    .quote-card{background:var(--l-cream);border-left:0}
+    .quote-card:before{color:rgba(239,106,76,.30)}
+    .quote-card img{border-radius:18px;box-shadow:0 12px 26px rgba(120,86,20,.20)}
+    .quote-zh{color:var(--l-ink)}
+    .quote-vi{color:var(--l-body)}
+    .teacher-card{background:var(--l-ink);color:#F5EBD3}
+    .teacher-card h3{font-family:var(--l-head);font-weight:600;color:#fff}
+    .teacher-card a.contact-zalo{border-radius:999px}
+    .teacher-card .section-kicker{color:var(--l-yellow)}
+
+    /* ---- Bài học ---- */
+    .course-card{border-radius:36px;min-height:330px;color:var(--l-ink);box-shadow:none}
+    .course-card:nth-child(1){background:var(--l-yellow-2)}
+    .course-card:nth-child(2){background:var(--l-mint)}
+    .course-card:nth-child(3){background:var(--l-peach)}
+    .course-card:nth-child(4){background:var(--l-lav)}
+    .course-card:hover{transform:translateY(-6px);box-shadow:var(--l-shadow)}
+    .course-card:before{background:rgba(255,255,255,.45)}
+    .course-card:after{background:rgba(255,255,255,.35)}
+    .course-index{font-family:var(--l-head);font-style:italic;color:rgba(43,34,24,.10)}
+    .course-label{color:var(--l-ink);opacity:.75}
+    .course-card h3{font-family:var(--l-head);font-weight:600;font-size:2.2rem;color:var(--l-ink)}
+    .course-cn{color:var(--l-body)}
+    .course-card p{color:#4F4333}
+    .course-card .tag{background:rgba(255,255,255,.65);border-color:transparent;color:var(--l-ink)}
+    .course-card .btn-white{background:var(--l-ink);border-color:var(--l-ink);color:#fff;box-shadow:none}
+    .course-card .btn-white:hover{background:#43362A}
+    .tag{border-radius:999px;background:var(--l-cream);border-color:var(--l-line);color:var(--l-body);font-weight:600}
+
+    /* ---- Ôn từ vựng ---- */
+    .vocab-section-head h3{font-family:var(--l-head);font-weight:600;color:var(--l-ink)}
+    .vocab-card{border-radius:30px;border:1px solid var(--l-line);box-shadow:none;background:#fff}
+    .vocab-card:hover{transform:translateY(-5px);box-shadow:var(--l-shadow)}
+    .vocab-card:before{height:6px}
+    .vocab-card:after{opacity:.07}
+    .vocab-level{border-radius:999px}
+    .vocab-card h4{font-family:var(--l-head);font-weight:600;color:var(--l-ink)}
+    .vocab-card .btn{border-radius:999px}
+
+    /* ---- Các lối vào (banner) ---- */
+    .banner{border-radius:32px;background:#fff;border:1px solid var(--l-line);border-left:1px solid var(--l-line);box-shadow:none}
+    .banner:hover{transform:translateY(-4px);box-shadow:var(--l-shadow)}
+    .banner-hz{border-radius:22px;background:var(--l-yellow);color:var(--l-ink)}
+    .banner-game .banner-hz{background:var(--l-mint)}
+    .banner-study .banner-hz{background:var(--l-lav)}
+    .banner-speak .banner-hz{background:var(--l-peach)}
+    .banner h3{font-family:var(--l-head);font-weight:600;color:var(--l-ink)}
+    .banner p{color:var(--l-body)}
+    .banner .btn{box-shadow:none}
+
+    .notice-card{background:var(--l-cream);border:0;border-radius:36px;padding:38px}
+    .notice-card .section-kicker{color:var(--l-body)}
+    .notice-list li{background:#fff;border:1px solid var(--l-line);border-radius:18px;color:var(--l-body)}
+    .notice-list li:before{border-radius:999px;background:var(--l-ink)}
+
+    /* ---- Chân trang + hộp chat ---- */
+    .footer{margin-top:88px;background:var(--l-ink);color:#E9DCBC;border-radius:48px 48px 0 0}
+    .footer:before{font-family:var(--l-head);color:rgba(255,223,117,.06)}
+    .footer b{font-family:var(--l-head);font-weight:600;color:var(--l-yellow)}
+    .chatbox{border-radius:28px;border-color:var(--l-line)}
+    .chatbox-header{background:var(--l-ink)}
+    .chat-avatar{background:var(--l-coral);border-radius:14px}
+    .chat-close{border-radius:999px}
+    .chat-send{background:var(--l-ink);border-radius:999px}
+    .chat-send:not(:disabled):hover{background:#43362A}
+    .chat-message.user{background:var(--l-ink)}
+    .chat-input{border-radius:18px}
+    .chat-mini{background:var(--l-ink);border-radius:999px;box-shadow:0 14px 32px rgba(43,34,24,.30)}
+    .chat-mini .cm-ico{background:var(--l-yellow);color:var(--l-ink);border-radius:999px}
+    .pwa-install-card{border-radius:24px}
+    .pwa-install-actions button{border-radius:999px}
+    @media(max-width:760px){.section{padding:64px 0 4px}.marquee span{font-size:1.1rem}.footer{border-radius:32px 32px 0 0}}
   </style>
 </head>
 <body>
@@ -441,13 +621,18 @@
   <div class="topbar">
     <div class="container topbar-inner">
       <a class="logo" href="index.html" aria-label="Tiếng Trung Meow Meow"><span class="logo-mark">喵</span><div class="brand-title"><span>TIẾNG TRUNG MEOW MEOW</span><span class="brand-cn">中文课堂</span></div></a>
-      <nav class="nav" aria-label="Menu chính">
-        <a href="#gioi-thieu">Giới thiệu</a><a href="#khoa-hoc">Bài học</a><a href="#on-tu-vung">Ôn từ vựng</a><a href="dictionary/">Từ điển</a><a href="kien-thuc-can-nho.html">Kiến thức cần nhớ</a><a href="phong-game.html">Phòng game</a><a href="goc-hoc-tap/">Góc học tập</a><a href="#luyen-noi">Luyện nói</a><a href="#thi-thu">Thi thử</a><a href="#lien-he">Liên hệ</a><a class="nav-cta" href="login.html">Đăng nhập</a>
+      <div class="topbar-actions">
+        <a class="btn-login" href="login.html">Đăng nhập</a>
+        <button class="menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-haspopup="true"><span class="menu-ico" aria-hidden="true"><i></i><i></i><i></i></span><span class="menu-label">Menu</span></button>
+      </div>
+      <nav class="menu-panel" id="mobileNav" aria-label="Menu chính">
+        <div class="menu-group"><p class="menu-title">Học tập</p><a href="#gioi-thieu">Giới thiệu</a><a href="#khoa-hoc">Bài học</a><a href="#on-tu-vung">Ôn từ vựng</a><a href="dictionary/">Từ điển</a><a href="kien-thuc-can-nho.html">Kiến thức cần nhớ</a></div>
+        <div class="menu-group"><p class="menu-title">Luyện tập</p><a href="phong-game.html">Phòng game</a><a href="goc-hoc-tap/">Góc học tập</a><a href="#luyen-noi">Luyện nói</a><a href="#thi-thu">Thi thử</a></div>
+        <div class="menu-group"><p class="menu-title">Khác</p><a href="#lien-he">Liên hệ</a><a class="menu-login" href="login.html">Đăng nhập</a></div>
       </nav>
-      <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false" aria-controls="mobileNav">Menu</button>
     </div>
-    <nav class="mobile-nav" id="mobileNav" aria-label="Menu trên điện thoại"><div class="mobile-nav-inner"><a href="#gioi-thieu">Giới thiệu</a><a href="#khoa-hoc">Bài học</a><a href="#on-tu-vung">Ôn từ vựng</a><a href="dictionary/">Từ điển</a><a href="kien-thuc-can-nho.html">Kiến thức cần nhớ</a><a href="phong-game.html">Phòng game</a><a href="goc-hoc-tap/">Góc học tập</a><a href="#luyen-noi">Luyện nói</a><a href="#thi-thu">Thi thử</a><a href="#lien-he">Liên hệ</a><a class="nav-cta" href="login.html">Đăng nhập</a></div></nav>
   </div>
+  <div class="menu-scrim" id="menuScrim"></div>
 
   <header class="hero">
     <div class="container">
@@ -684,9 +869,11 @@
     </div>
   </div>
 
+  <section class="marquee" aria-hidden="true"><div class="marquee-track"><span>Bài học HSK</span><i>✦</i><span>Ôn từ vựng</span><i>✦</i><span>Luyện nói</span><i>✦</i><span>Thi thử</span><i>✦</i><span>Phòng game</span><i>✦</i><span>Góc học tập</span><i>✦</i><span>Tem thư văn hoá</span><i>✦</i><span aria-hidden="true">Bài học HSK</span><i aria-hidden="true">✦</i><span aria-hidden="true">Ôn từ vựng</span><i aria-hidden="true">✦</i><span aria-hidden="true">Luyện nói</span><i aria-hidden="true">✦</i><span aria-hidden="true">Thi thử</span><i aria-hidden="true">✦</i><span aria-hidden="true">Phòng game</span><i aria-hidden="true">✦</i><span aria-hidden="true">Góc học tập</span><i aria-hidden="true">✦</i><span aria-hidden="true">Tem thư văn hoá</span><i aria-hidden="true">✦</i></div></section>
+
   <main id="noi-dung">
     <section class="section" id="gioi-thieu"><div class="container">
-      <div class="section-head reveal"><div class="section-kicker">HỌC CÙNG MEOW MEOW</div><h2>Học tới đâu, chắc tới đó</h2></div>
+      <div class="section-head reveal"><div class="section-kicker">HỌC CÙNG MEOW MEOW</div><h2>Học tới đâu, <em>chắc tới đó</em></h2></div>
       <div class="feature-strip">
         <div class="feature-item reveal" data-n="01"><b>Hiểu bài trước</b><p>Từ mới, pinyin, ngữ pháp và mẫu câu được gom theo từng bài để học tới đâu dễ nhìn lại tới đó.</p></div>
         <div class="feature-item reveal" data-n="02"><b>Nghe và luyện nói</b><p>Có câu mẫu, hội thoại và phần luyện shadowing để không chỉ nhìn chữ Hán giỏi mà còn nói tiếng Trung xịn.</p></div>
@@ -695,7 +882,7 @@
     </div></section>
 
     <section class="section" id="cach-hoc"><div class="container">
-      <div class="section-head reveal"><div class="section-kicker">学习方法</div><h2>Học theo một nhịp, mỗi ngày sẽ kịp</h2></div>
+      <div class="section-head reveal"><div class="section-kicker">学习方法</div><h2>Học theo một nhịp, <em>mỗi ngày sẽ kịp</em></h2></div>
       <div class="about-grid">
         <div class="quote-card reveal"><img src="tuantu.png" alt="Tuân Tử" width="130" height="176" loading="lazy" decoding="async"><div><div class="quote-zh">不积跬步，无以至千里；不积小流，无以成江海</div><div class="quote-vi">Không tích lũy bước nhỏ thì không thể đi đến ngàn dặm, không góp dòng nước nhỏ thì không thể thành sông biển.</div></div></div>
         <div class="teacher-card reveal" id="lien-he"><div class="section-kicker">GIÁO VIÊN · 联系方式</div><h3>Nguyễn Thu Hương <span style="font-size:.6em;font-weight:600;opacity:.85">(Amber)</span></h3>
@@ -1541,19 +1728,25 @@
       els.forEach(e => io.observe(e));
     })();
 
-    // Menu mobile
+    // Menu sổ xuống (mở / ẩn)
     (function () {
-      const btn = $("mobileMenuBtn"), nav = $("mobileNav");
+      const btn = $("mobileMenuBtn"), nav = $("mobileNav"), scrim = $("menuScrim"), bar = document.querySelector(".topbar");
       if (!btn || !nav) return;
-      function setMenu(open) {
+      const label = btn.querySelector(".menu-label");
+      function setMenu(open, back) {
         nav.classList.toggle("is-open", open);
+        if (scrim) scrim.classList.toggle("is-open", open);
         btn.setAttribute("aria-expanded", String(open));
-        btn.textContent = open ? "Đóng" : "Menu";
+        if (label) label.textContent = open ? "Đóng" : "Menu";
+        if (!open && back) btn.focus();
       }
       btn.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
       nav.querySelectorAll("a").forEach(l => l.addEventListener("click", () => setMenu(false)));
-      document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
-      window.addEventListener("resize", () => { if (window.innerWidth > 1279) setMenu(false); });
+      if (scrim) scrim.addEventListener("click", () => setMenu(false));
+      document.addEventListener("click", e => { if (nav.classList.contains("is-open") && !nav.contains(e.target) && !btn.contains(e.target)) setMenu(false); });
+      document.addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("is-open")) setMenu(false, true); });
+      const onScroll = () => bar && bar.classList.toggle("is-scrolled", window.scrollY > 8);
+      onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
     })();
 
     // PWA
