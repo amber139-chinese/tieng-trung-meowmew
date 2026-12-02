@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Con phố đêm mưa · Góc học tập · Meow Meow</title>
+<meta name="description" content="Con phố đêm mưa neon pixel art từ trạm xe buýt với nhạc lofi, hẹn giờ 3 tiếng và Pomodoro, hẹn giờ 3 tiếng và Pomodoro để học tiếng Trung thật tập trung.">
+<meta name="theme-color" content="#10173a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=VT323&family=Noto+Serif+SC:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141a2e;--panel:#241c3a;--panel2:#31264d;--cream:#ffe9b8;--gold:#ffcf70;--rose:#ff8fb0;--mint:#8fe3c8;--line:#0b0814;--px:'VT323','Be Vietnam Pro',monospace;--ui:'Be Vietnam Pro',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#0a0e1c;color:var(--cream);font-family:var(--ui);overflow:hidden;-webkit-tap-highlight-color:transparent}
+.stage{position:fixed;inset:0;overflow:hidden;background:#0a0e1c}
+#scene{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);image-rendering:pixelated;image-rendering:crisp-edges;width:max(100vw,calc(100vh*16/9));height:auto;aspect-ratio:16/9}
+.fx{position:fixed;inset:0;pointer-events:none}
+.scan{background:repeating-linear-gradient(to bottom,rgba(0,0,0,.14) 0 1px,transparent 1px 3px);mix-blend-mode:multiply;opacity:.55}
+.vig{background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(4,6,16,.65) 100%)}
+body.nofx .scan{display:none}
+/* UI */
+.top{flex-wrap:wrap;position:fixed;left:0;right:0;top:0;display:flex;gap:10px;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 14px 0;z-index:5;transition:opacity .4s}
+.top .sp{flex:1}
+.pxb{font:400 20px/1 var(--px);letter-spacing:.04em;color:var(--cream);background:var(--panel);border:0;padding:9px 14px 8px;cursor:pointer;text-decoration:none;display:inline-block;box-shadow:0 0 0 3px var(--line),4px 4px 0 3px rgba(0,0,0,.35);transition:transform .08s}
+.pxb:hover{background:var(--panel2)}.pxb:active{transform:translate(2px,2px);box-shadow:0 0 0 3px var(--line),2px 2px 0 3px rgba(0,0,0,.35)}
+.pxb[aria-pressed=true]{background:var(--rose);color:#3a0f24}
+.title{position:fixed;left:18px;top:calc(68px + env(safe-area-inset-top));z-index:4;transition:opacity .4s;pointer-events:none;text-shadow:2px 2px 0 rgba(0,0,0,.6)}
+.title .zh{font:700 15px var(--ui);font-family:'Noto Serif SC',serif;letter-spacing:.3em;color:var(--gold)}
+.title h1{font:400 clamp(34px,6vw,58px)/1 var(--px);letter-spacing:.04em;color:var(--cream)}
+.title p{font:600 13px var(--ui);color:#cfd8f5;opacity:.85;margin-top:4px}
+.dock{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;width:min(880px,calc(100vw - 20px));background:rgba(36,28,58,.93);box-shadow:0 0 0 4px var(--line),6px 6px 0 4px rgba(0,0,0,.4);padding:10px 14px;display:grid;gap:10px;transition:opacity .4s,transform .4s}.dock .more{display:grid;gap:10px;padding-bottom:10px;border-bottom:2px dashed rgba(255,233,184,.18)}.dock .more[hidden]{display:none}
+.row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.big{font:400 26px/1 var(--px);background:var(--gold);color:#3a2205;padding:11px 20px 9px;border:0;cursor:pointer;box-shadow:0 0 0 3px var(--line),4px 4px 0 3px rgba(0,0,0,.4);letter-spacing:.05em;min-width:150px}
+.big:hover{background:#ffdf95}.big:active{transform:translate(2px,2px)}
+.vol{display:flex;align-items:center;gap:8px;font:400 20px var(--px);color:var(--cream)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:110px;height:14px;background:var(--line);box-shadow:inset 0 0 0 2px var(--line);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:22px;background:var(--rose);box-shadow:0 0 0 2px var(--line);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:16px;height:22px;background:var(--rose);border:0;border-radius:0;box-shadow:0 0 0 2px var(--line);cursor:pointer}
+.clock{margin-left:auto;text-align:right}
+.clock b{display:block;font:400 clamp(30px,5vw,38px)/1 var(--px);letter-spacing:.06em;color:var(--mint);text-shadow:0 0 12px rgba(143,227,200,.4)}
+.clock small{font:600 11px var(--ui);color:#b9b3d6;letter-spacing:.06em}
+.lab{font:700 11px var(--ui);letter-spacing:.14em;text-transform:uppercase;color:#a79fcb;min-width:74px}
+
+.pomo{font:400 22px var(--px);color:var(--rose)}
+.toast{position:fixed;left:50%;top:22%;transform:translate(-50%,-10px);z-index:9;background:var(--panel);padding:14px 22px;font:400 26px/1.2 var(--px);text-align:center;box-shadow:0 0 0 4px var(--line),6px 6px 0 4px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:.35s;max-width:90vw}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.credit{font:500 11px var(--ui);color:#9a93bd}
+.credit a{color:var(--gold)}
+body.hideui .top,body.hideui .title,body.hideui .dock{opacity:0;pointer-events:none}body.playing .title{opacity:0}
+body.hideui .dock{transform:translate(-50%,20px)}
+.peek{position:fixed;right:14px;bottom:14px;z-index:6;display:none}
+body.hideui .peek{display:block}
+@media(max-width:640px){.dock .main{gap:8px}.dock .main .vol{order:3;flex:1 1 100%}.dock .main .big{order:1}.dock .main #moreBtn{order:2}.dock .main .clock{order:4}.title{top:calc(64px + env(safe-area-inset-top))}.dock{padding:12px;gap:10px}.big{min-width:0;flex:1}input[type=range]{width:100px}.clock{margin-left:0;width:100%;text-align:left}.lab{min-width:100%}.pxb{font-size:18px;padding:8px 10px 7px}}
+@media(prefers-reduced-motion:reduce){.dock,.top,.title{transition:none}}
+.sr{position:absolute;left:-9999px}
+details.rooms{position:relative}details.rooms summary{list-style:none}details.rooms summary::-webkit-details-marker{display:none}.rooms .list{position:absolute;left:0;top:calc(100% + 12px);background:var(--panel);box-shadow:0 0 0 3px var(--line),5px 5px 0 3px rgba(0,0,0,.4);padding:8px;display:grid;gap:6px;min-width:250px;z-index:20}.rooms .list a{display:block;text-align:left;white-space:nowrap}.rooms .list a[aria-current=page]{background:var(--rose);color:#3a0f24}
+</style>
+</head>
+<body>
+<div class="stage"><canvas id="scene" aria-label="Con phố đêm mưa pixel art: biển neon, xe chạy qua đường ướt, người che ô, máy bán nước phát sáng, trạm xe buýt và chú mèo hoang" role="img"></canvas></div>
+<div class="fx scan"></div><div class="fx vig"></div>
+
+<header class="top">
+  <a class="pxb" href="../../index.html">← Meow Meow</a>
+  <details class="rooms"><summary class="pxb">☰ Chọn góc</summary><div class="list"><a class="pxb" href="../">🌧 Phòng học đêm mưa</a><a class="pxb" href="../quan-cafe/">☕ Quán cà phê ngày mưa</a><a class="pxb" href="../tau-dem/">🚂 Chuyến tàu đêm</a><a class="pxb" href="../ban-lam-viec/">💻 Bàn làm việc</a><a class="pxb" href="../bien-hoang-hon/">🌴 Hiên nhà bên biển</a><a class="pxb" href="../nui-rung/">🌲 Núi rừng sương mù</a><a class="pxb" href="../canh-dong-hoa/">🌼 Cánh đồng hoa</a><a class="pxb" href="../tuyet-thang-gieng/">❄️ Căn nhà tuyết tháng Giêng</a><a class="pxb" href="../pho-dem-mua/" aria-current="page">🏙 Con phố đêm mưa</a><a class="pxb" href="../dinh-ho-sen/">🪷 Đình bên hồ sen</a></div></details>
+  <span class="sp"></span>
+  <button class="pxb" id="fx" aria-pressed="true" title="Bật/tắt hiệu ứng màn hình cũ">CRT</button>
+  <button class="pxb" id="fs" title="Toàn màn hình (F)">Toàn màn hình</button>
+  <button class="pxb" id="hide" title="Ẩn giao diện (H)">Ẩn giao diện</button>
+</header>
+
+<div class="title">
+  <div class="zh">雨夜街头</div>
+  <h1>Con phố đêm mưa</h1>
+  <p>Trú mưa ở trạm xe buýt · nhạc để học</p>
+</div>
+
+<main class="dock" aria-label="Điều khiển góc học tập">
+  <div class="more" id="more" hidden>
+    <div class="row">
+      <span class="lab">Thời lượng</span>
+      <button class="pxb" data-dur="1" aria-pressed="false">1 giờ</button>
+      <button class="pxb" data-dur="2" aria-pressed="false">2 giờ</button>
+      <button class="pxb" data-dur="3" aria-pressed="true">3 giờ</button>
+    </div>
+    <div class="row">
+      <span class="lab">Khung cảnh</span>
+      <button class="pxb" data-mood="neon" aria-pressed="true">Đêm neon</button>
+      <button class="pxb" data-mood="chieu" aria-pressed="false">Chiều mưa</button>
+      <button class="pxb" data-mood="sang" aria-pressed="false">Sáng sớm</button>
+    </div>
+    <div class="row">
+      <span class="lab">Pomodoro</span>
+      <button class="pxb" id="pomoBtn">▶ 25 / 5</button>
+      <span class="pomo" id="pomoOut">Chưa bắt đầu</span>
+    </div>
+    <p class="credit">Phím tắt: Space = phát/dừng · H = ẩn giao diện · F = toàn màn hình · M = tắt tiếng.</p>
+  </div>
+  <div class="row main">
+    <button class="big" id="play" aria-label="Phát nhạc">▶ Bắt đầu</button>
+    <label class="vol">Âm lượng <input type="range" id="vol" min="0" max="100" value="60" aria-label="Âm lượng"></label>
+    <button class="pxb" id="moreBtn" aria-expanded="false" aria-controls="more">⚙ Tuỳ chọn</button>
+    <div class="clock"><b id="left">03:00:00</b><small id="leftlab">THỜI GIAN CÒN LẠI</small></div>
+  </div>
+  <p class="credit">Music: “A Rainy Street” by Eco-Art · <a href="https://pixabay.com/music/" target="_blank" rel="noopener">Pixabay</a> (đã làm lặp liền mạch)</p>
+</main>
+<button class="pxb peek" id="peek">Hiện giao diện</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<audio id="rain" src="pho-mua.mp3" loop preload="auto"></audio>
+
+<script>
+(() => {
+"use strict";
+const W = 320, H = 180;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const cv = $("#scene"), ctx = cv.getContext("2d");
+cv.width = W; cv.height = H;
+const mk = () => { const c = document.createElement("canvas"); c.width = W; c.height = H; return c; };
+const bgC = mk(), fgC = mk(), bg = bgC.getContext("2d"), fg = fgC.getContext("2d");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let LS; try { LS = localStorage; LS.getItem("x"); } catch (e) { LS = { getItem: () => null, setItem() {} }; }
+
+/* ---------- tiện ích vẽ pixel ---------- */
+const tools = c => ({
+  R: (col, x, y, w, h) => { c.fillStyle = col; c.fillRect(x | 0, y | 0, w | 0, h | 0); },
+  E: (col, cx, cy, rx, ry) => { c.fillStyle = col; for (let y = -ry; y <= ry; y++) { const w = Math.round(rx * Math.sqrt(1 - (y * y) / (ry * ry + .01))); c.fillRect((cx - w) | 0, (cy + y) | 0, w * 2 + 1, 1); } },
+  L: (col, x0, y0, x1, y1) => { c.fillStyle = col; x0 |= 0; y0 |= 0; x1 |= 0; y1 |= 0; const dx = Math.abs(x1 - x0), dy = -Math.abs(y1 - y0), sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1; let e = dx + dy; for (;;) { c.fillRect(x0, y0, 1, 1); if (x0 === x1 && y0 === y1) break; const e2 = 2 * e; if (e2 >= dy) { e += dy; x0 += sx; } if (e2 <= dx) { e += dx; y0 += sy; } } },
+});
+const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const hex = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+const mix = (a, b, t) => { const A = hex(a), B = hex(b); return "#" + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, "0")).join(""); };
+const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+
+/* ---------- bảng màu theo khung cảnh ---------- */
+const MOODS = {
+  neon:  { sky: ["#05071a", "#10173a", "#232a58"], bld: ["#141a38", "#1c2448", "#10152e"], road: "#0e1224", walk: "#1a1f3c", wet: .9, shade: ["#080c24", .3], neon: 1, lamp: 1, rain: "#a8c0f0", cars: 1, win: .9 },
+  chieu: { sky: ["#4a4a78", "#b8788a", "#f0b090"], bld: ["#4a4468", "#5a4e72", "#3a3458"], road: "#3a3548", walk: "#5a5068", wet: .7, shade: ["#ff9a5a", .1], neon: .6, lamp: .5, rain: "#f4d8e0", cars: 1, win: .7 },
+  sang:  { sky: ["#8a9cb0", "#aebccb", "#cfd8de"], bld: ["#6a7a8c", "#7a8a9a", "#5a6a7c"], road: "#4a525e", walk: "#6c7684", wet: .55, shade: null, neon: .35, lamp: .1, rain: "#f2f8ff", cars: 1, win: .3 },
+};
+let mood = "neon", M = MOODS.neon;
+const RT = 108, SW = 142;   // mép đường phía đối diện, mép vỉa hè gần
+const G = { R: ["111", "101", "110", "101", "101"], A: ["010", "101", "111", "101", "101"], M: ["101", "111", "111", "101", "101"], E: ["111", "100", "110", "100", "111"], N: ["110", "101", "101", "101", "101"], B: ["110", "101", "110", "101", "110"], O: ["010", "101", "101", "101", "010"], P: ["110", "101", "110", "100", "100"], C: ["011", "100", "100", "100", "011"], F: ["111", "100", "110", "100", "100"], H: ["101", "101", "111", "101", "101"], "2": ["110", "001", "010", "100", "111"], "4": ["101", "101", "111", "001", "001"], K: ["101", "101", "110", "101", "101"], I: ["111", "010", "010", "010", "111"], T: ["111", "010", "010", "010", "010"], S: ["011", "100", "010", "001", "110"], U: ["101", "101", "101", "101", "111"] };
+const SIGNS = [
+  { x: 30, y: 52, txt: "RAMEN", col: "#ff4a8a", s: 2 }, { x: 118, y: 40, txt: "BAR", col: "#4ad8ff", s: 2 }, { x: 168, y: 62, txt: "24H", col: "#ffd84a", s: 2 },
+  { x: 232, y: 46, txt: "CAFE", col: "#8fff9a", s: 2 }, { x: 288, y: 60, txt: "OPEN", col: "#ff7a3a", s: 1 },
+];
+let drawn = [];
+function glyphs(c, txt, x, y, s, col) { const R = (cc, a, b, w, h) => { c.fillStyle = cc; c.fillRect(a | 0, b | 0, w, h); }; [...txt].forEach((ch, i) => (G[ch] || G.O).forEach((row, ry) => [...row].forEach((v, rx) => { if (v === "1") R(col, x + i * 4 * s + rx * s, y + ry * s, s, s); }))); }
+
+/* ---------- nền: dãy phố đối diện, đường (tĩnh) ---------- */
+function buildBG() {
+  const { R, E } = tools(bg); bg.clearRect(0, 0, W, H);
+  const sky = M.sky, n = sky.length - 1;
+  for (let y = 0; y < RT; y++) { const t = y / (RT - 1), s = t * n, i = Math.min(n - 1, Math.floor(s)), f = (s - i) * 10, lo = Math.floor(f), fr = f - lo, a = sky[i], b = sky[i + 1], c0 = mix(a, b, lo / 10), c1 = mix(a, b, Math.min(1, (lo + 1) / 10)); for (let x = 0; x < W; x++) { const th = (BAYER[(y & 3) * 4 + (x & 3)] + .5) / 16; bg.fillStyle = fr > th ? c1 : c0; bg.fillRect(x, y, 1, 1); } }
+  // toà nhà đối diện
+  const r = rng(14); let x = -4;
+  while (x < W) {
+    const w = 38 + (r() * 24 | 0), h = 60 + (r() * 34 | 0), col = M.bld[(r() * 3) | 0], top = RT - h;
+    R(col, x, top, w, h); R(mix(col, "#ffffff", .1), x, top, w, 1); R(mix(col, "#000000", .3), x + w - 2, top, 2, h);
+    if (r() > .5) { R(mix(col, "#000000", .2), x + 4, top - 4, 8, 4); R(mix(col, "#000000", .2), x + w - 14, top - 7, 3, 7); }
+    // cửa sổ tầng trên
+    for (let yy = top + 6; yy < RT - 34; yy += 10) for (let xx = x + 4; xx < x + w - 6; xx += 8) { const lit = r() < .45; R(lit ? mix("#ffd479", col, 1 - M.win) : mix(col, "#000000", .35), xx, yy, 4, 5); if (lit) R(mix("#fff0b0", col, 1 - M.win), xx, yy, 4, 1); }
+    // ban công
+    for (let yy = top + 16; yy < RT - 40; yy += 20) R(mix(col, "#000000", .45), x + 2, yy + 5, w - 4, 1);
+    // cửa hàng tầng trệt
+    R(mix(col, "#000000", .45), x, RT - 34, w, 34); R(mix("#ffd8a0", col, 1 - M.win), x + 4, RT - 28, w - 20, 22); R(mix("#fff0c8", col, 1 - M.win), x + 4, RT - 28, w - 20, 2); R(mix(col, "#000000", .5), x + w - 12, RT - 28, 8, 28);
+    // mái hiên sọc
+    for (let k = 0; k < w; k++) R(((k / 4) | 0) % 2 ? "#e8e0d0" : ["#c8453f", "#3e8a7a", "#e8a23a"][(x / 7 | 0) % 3], x + k, RT - 36, 1, 5);
+    x += w + 2;
+  }
+  // vỉa hè xa + đường
+  R(M.walk, 0, RT, W, 8); R(mix(M.walk, "#ffffff", .2), 0, RT, W, 1);
+  R(M.road, 0, RT + 8, W, SW - RT - 8); for (let y = RT + 8; y < SW; y++) { const t = (y - RT - 8) / (SW - RT - 8); R(mix(M.road, "#ffffff", .03 + t * .03), 0, y, W, 1); }
+  for (let i = 0; i < W; i += 28) R("#e8e0c0", i + 4, RT + 22, 14, 1);
+  // vỉa hè gần
+  R(M.walk, 0, SW, W, H - SW); R(mix(M.walk, "#ffffff", .3), 0, SW, W, 1); R(mix(M.walk, "#000000", .3), 0, SW + 1, W, 1);
+  for (let y = SW + 6; y < H; y += 9) R(mix(M.walk, "#000000", .22), 0, y, W, 1); for (let yy = 0; yy < 4; yy++) for (let i = (yy % 2) * 12; i < W; i += 24) R(mix(M.walk, "#000000", .22), i, SW + 6 + yy * 9, 1, 9);
+}
+
+/* ---------- lớp trước: trạm xe buýt, máy bán nước (tĩnh) ---------- */
+function buildFG() {
+  const { R, E, L } = tools(fg); fg.clearRect(0, 0, W, H);
+  // mái trạm
+  R("#2a3040", 0, 0, W, 16); R("#3a4458", 0, 0, W, 4); R("#1a1e2a", 0, 16, W, 4); R("#4a5470", 0, 14, W, 2);
+  for (let x = 0; x < W; x += 20) R("#1a1e2a", x, 4, 1, 12);
+  R("#5a6480", 6, 0, 3, 16);
+  // cột đỡ
+  [10, 308].forEach(x => { R("#2a3040", x, 16, 6, 125); R("#4a5470", x + 1, 16, 2, 125); R("#1a1e2a", x + 5, 16, 1, 125); });
+  // biển trạm xe buýt
+  R("#1a1e2a", 24, 22, 3, 100); R("#2a8a5a", 14, 22, 24, 22); R("#f4f8ff", 16, 24, 20, 18); R("#2a8a5a", 18, 27, 16, 3); G.B.forEach((row, ry) => [...row].forEach((v, rx) => { if (v === "1") R("#2a8a5a", 19 + rx * 2, 31 + ry, 2, 1); }));
+  R("#2a8a5a", 26, 36, 8, 4); R("#f4f8ff", 28, 37, 4, 2);
+  // kính hậu trạm + ghế dài bên trái trong
+  R("rgba(160,200,240,.15)", 40, 30, 80, 100); R("#aac8f0", 40, 30, 1, 100); R("#aac8f0", 119, 30, 1, 100);
+  R("#3a4458", 44, 110, 70, 5); R("#5a6480", 44, 110, 70, 1); R("#2a3040", 46, 115, 3, 25); R("#2a3040", 108, 115, 3, 25);
+  // máy bán nước
+  E("rgba(0,0,0,.3)", 270, 172, 28, 4);
+  R("#10141c", 248, 54, 46, 120); R("#c8453f", 250, 56, 42, 116); R("#a8352f", 250, 56, 4, 116); R("#e8e0d0", 252, 60, 34, 6); R("#c8453f", 258, 62, 22, 2);
+  R("#0a1018", 252, 70, 30, 56); R("#f4faff", 253, 71, 28, 54);
+  for (let r2 = 0; r2 < 4; r2++) for (let k = 0; k < 4; k++) { const c = ["#ff8a3a", "#4ad8ff", "#8fff9a", "#ff4a8a", "#ffd84a"][(r2 * 3 + k) % 5]; R(c, 255 + k * 7, 74 + r2 * 13, 5, 9); R("#ffffff", 256 + k * 7, 75 + r2 * 13, 1, 3); R("#6a6a78", 253, 83 + r2 * 13, 28, 1); }
+  R("#2a3040", 252, 130, 34, 22); R("#10141c", 254, 134, 22, 14); R("#4ad8ff", 278, 134, 5, 4); R("#ff8a3a", 278, 141, 5, 4); R("#10141c", 252, 156, 34, 12); R("#2a3040", 256, 160, 26, 3);
+  // thùng rác
+  R("#3a4a5a", 212, 140, 18, 26); R("#5a6a7a", 210, 138, 22, 4); R("#2a3a4a", 214, 146, 14, 1); R("#2a3a4a", 214, 152, 14, 1);
+  // ô dựng góc
+  L("#2a2a30", 196, 170, 202, 130); R("#e8453f", 194, 128, 12, 6); R("#c8352f", 196, 124, 8, 4);
+  if (M.shade) { fg.globalCompositeOperation = "source-atop"; fg.globalAlpha = M.shade[1]; fg.fillStyle = M.shade[0]; fg.fillRect(0, 0, W, H); fg.globalAlpha = 1; fg.globalCompositeOperation = "source-over"; }
+}
+
+/* ---------- động ---------- */
+const rnd = rng(99);
+const drops = Array.from({ length: 150 }, (_, i) => ({ x: rnd() * (W + 60), y: rnd() * H, sp: 1.6 + rnd() * 2.6, l: 2 + (rnd() * 5 | 0), near: i % 3 === 0 }));
+const drips = Array.from({ length: 26 }, (_, i) => ({ x: 8 + i * 12 + rnd() * 6, y: 20 + rnd() * 80, v: 1 + rnd() * 1.4, ph: rnd() }));
+const ripples = Array.from({ length: 8 }, () => ({ x: 20 + rnd() * 270, y: SW + 8 + rnd() * 28, a: rnd() * 12, s: .5 + rnd() * .5 }));
+const cars = [{ x: -60, v: 1.6, dir: 1, y: RT + 15, c: "#c8453f", next: 3 }, { x: 400, v: 1.3, dir: -1, y: RT + 26, c: "#3e6fa8", next: 8 }];
+const walkers = [{ x: 40, v: .22, col: "#4ad8ff", coat: "#2b3a55", ph: 0 }, { x: 220, v: -.18, col: "#ff4a8a", coat: "#3a2a4a", ph: 3 }, { x: 150, v: .16, col: "#e8c24a", coat: "#2a4a3a", ph: 5 }];
+const steams = Array.from({ length: 5 }, (_, i) => ({ p: i / 5 }));
+let cat = { blink: 0 }, t0 = performance.now(), last = 0;
+
+function frame(now) {
+  requestAnimationFrame(frame);
+  const step = 1000 / (reduce ? 8 : 15);
+  if (now - last < step) return; last = now;
+  const t = (now - t0) / 1000, sp = reduce ? .3 : 1;
+  const c = ctx, T = tools(c);
+  c.globalCompositeOperation = "source-over"; c.globalAlpha = 1;
+  c.drawImage(bgC, 0, 0);
+  // biển neon
+  SIGNS.forEach((s, i) => {
+    const fl = (Math.sin(t * 7 + i * 2) > -.97 ? 1 : .35) * (.85 + .15 * Math.sin(t * 2 + i)), a = Math.min(1, .45 + M.neon * .6) * fl;
+    c.globalAlpha = a; const w = s.txt.length * 4 * s.s;
+    T.R("#14161e", s.x - 3, s.y - 3, w + 5, 5 * s.s + 7); c.globalAlpha = a; T.R(s.col, s.x - 3, s.y - 3, w + 5, 1); T.R(s.col, s.x - 3, s.y + 5 * s.s + 3, w + 5, 1); T.R(s.col, s.x - 3, s.y - 3, 1, 5 * s.s + 7); T.R(s.col, s.x + w + 1, s.y - 3, 1, 5 * s.s + 7);
+    glyphs(c, s.txt, s.x, s.y, s.s, s.col); c.globalAlpha = 1;
+    c.globalCompositeOperation = "lighter"; c.globalAlpha = .1 * M.neon * fl; c.fillStyle = s.col; c.beginPath(); c.ellipse(s.x + w / 2, s.y + 5, w * .9, 14, 0, 0, 7); c.fill(); c.globalAlpha = .06 * M.neon * fl; c.beginPath(); c.ellipse(s.x + w / 2, s.y + 5, w * 1.5, 22, 0, 0, 7); c.fill(); c.globalCompositeOperation = "source-over"; c.globalAlpha = 1;
+    // bóng neon xuống mặt đường ướt
+    c.globalAlpha = .13 * M.wet * M.neon * fl; c.fillStyle = s.col; for (let k = 0; k < 24; k++) { const yy = RT + 10 + k * 1.4, ww = w * (1 - k * .02) + Math.sin(t * 3 + k + i) * 3; c.fillRect((s.x + w / 2 - ww / 2 + Math.sin(t * 2 + k * .6) * 2) | 0, yy | 0, ww | 0, 1); } c.globalAlpha = 1;
+  });
+  // đèn đường
+  [58, 196].forEach(x => { T.R("#1c2130", x, 50, 2, 58); T.R("#1c2130", x, 50, 8, 2); T.R(M.lamp > .3 ? "#fff0c0" : "#aab4be", x + 6, 52, 5, 2); if (M.lamp) { c.globalCompositeOperation = "lighter"; [[28, .05], [18, .08], [9, .14]].forEach(([r, a]) => { c.globalAlpha = a * M.lamp; c.fillStyle = "#ffcf80"; c.beginPath(); c.ellipse(x + 8, 56, r, r * .8, 0, 0, 7); c.fill(); }); c.globalCompositeOperation = "source-over"; c.globalAlpha = 1; } });
+  // người đi bộ với ô
+  walkers.forEach(w => { w.x += w.v * sp; if (w.x > W + 12) w.x = -12; if (w.x < -12) w.x = W + 12; const x = w.x | 0, y = RT + 7, st = (((t * 5) | 0) + w.ph) % 2; T.R("#222831", x - 2 + st, y - 3, 2, 3); T.R("#222831", x + 1 - st, y - 3, 2, 3); T.R(w.coat, x - 2, y - 10, 5, 7); T.R("#f0c8a0", x - 1, y - 13, 3, 3); T.R("#2a1a10", x - 1, y - 13, 3, 1); T.R("#2a2a2a", x, y - 17, 1, 6); T.E(w.col, x, y - 17, 6, 3); T.R(mix(w.col, "#000000", .35), x - 6, y - 15, 13, 1); });
+  // xe chạy qua
+  cars.forEach(cr => { cr.next -= step / 1000; if (cr.next <= 0 && (cr.dir > 0 ? cr.x > W + 40 : cr.x < -60)) { cr.x = cr.dir > 0 ? -50 : W + 50; cr.next = 6 + Math.random() * 10; } if (cr.dir > 0 ? cr.x < W + 40 : cr.x > -60) { cr.x += cr.dir * cr.v * (reduce ? .5 : 1) * 1.6; const x = cr.x | 0, y = cr.y; c.fillStyle = "rgba(0,0,0,.3)"; c.fillRect(x - 2, y + 2, 38, 2); T.R(cr.c, x, y - 8, 34, 9); T.R(mix(cr.c, "#ffffff", .25), x + 7, y - 14, 19, 7); T.R("#10141c", x + 9, y - 13, 7, 5); T.R("#10141c", x + 18, y - 13, 6, 5); T.R(mix(cr.c, "#000000", .3), x, y - 1, 34, 2); [8, 26].forEach(wx => { T.E("#10141c", x + wx, y + 1, 4, 3); T.E("#6a6e78", x + wx, y + 1, 2, 1); }); const hx = cr.dir > 0 ? x + 33 : x, bx = cr.dir > 0 ? x : x + 33; T.R("#fff4c0", hx, y - 6, 1, 3); T.R("#ff3a3a", bx, y - 6, 1, 3); c.globalCompositeOperation = "lighter"; c.globalAlpha = .22; c.fillStyle = "#ffe9a8"; for (let k = 1; k < 10; k++) c.fillRect(cr.dir > 0 ? x + 34 + k * 3 : x - k * 3 - 2, y - 6 - (k >> 2), 3, 3 + (k >> 1)); c.globalAlpha = .25; c.fillStyle = "#ff3a3a"; c.fillRect(cr.dir > 0 ? x - 3 : x + 34, y - 7, 3, 3); c.globalCompositeOperation = "source-over"; c.globalAlpha = 1; c.globalAlpha = .18 * M.wet; c.fillStyle = "#ffe9a8"; c.fillRect(hx - (cr.dir > 0 ? 2 : 0), y + 4, 3, 8); c.fillStyle = "#ff3a3a"; c.fillRect(bx, y + 4, 2, 6); c.globalAlpha = 1; } });
+  // lớp trước
+  c.drawImage(fgC, 0, 0);
+  // máy bán nước phát sáng
+  { const fl = .9 + .1 * Math.sin(t * 9); c.globalCompositeOperation = "lighter"; c.globalAlpha = .12 * (.5 + M.neon) * fl; c.fillStyle = "#e8f4ff"; c.beginPath(); c.ellipse(270, 128, 52, 46, 0, 0, 7); c.fill(); c.globalAlpha = .07 * (.5 + M.neon); c.fillStyle = "#ff8a6a"; c.beginPath(); c.ellipse(270, 160, 60, 20, 0, 0, 7); c.fill(); c.globalCompositeOperation = "source-over"; c.globalAlpha = 1; T.R(Math.sin(t * 2) > 0 ? "#4aff8a" : "#2a8a5a", 276, 56, 3, 2); }
+  // mèo hoang ngồi dưới ghế
+  { const x = 82, y = 140, b = Math.sin(t * 1.5) > .3 ? 1 : 0, bl = Math.sin(t * .6) > .96, tw = Math.sin(t * 1.4) * 2; T.E("rgba(0,0,0,.25)", x, y + 1, 10, 2); T.E("#3a3a46", x, y - 5, 7, 6 + b); T.E("#3a3a46", x - 6, y - 12, 4, 4); T.R("#3a3a46", x - 9, y - 17, 3, 4); T.R("#3a3a46", x - 4, y - 17, 3, 4); T.R("#f4a8a8", x - 8, y - 16, 1, 2); T.R(bl ? "#3a3a46" : "#9aff8a", x - 8, y - 12, 2, 1); T.R(bl ? "#3a3a46" : "#9aff8a", x - 4, y - 12, 2, 1); for (let i = 0; i < 8; i++) T.R("#3a3a46", x + 7 + i, y - 2 + Math.sin(i * .5) * tw * .5, 2, 2); T.R("#5a5a68", x - 3, y - 9, 6, 1); }
+  // hơi từ cốc trà trên ghế dài
+  steams.forEach(s => { s.p = (s.p + .014 * sp) % 1; c.globalAlpha = (1 - s.p) * .5; c.fillStyle = "#ffffff"; c.fillRect((82 + Math.sin(s.p * 9) * 3) | 0, (104 - s.p * 18) | 0, 2, 2); }); c.globalAlpha = 1;
+  T.R("#f3f0e6", 80, 104, 5, 6); T.R("#e8453f", 80, 106, 5, 1); T.R("#f3f0e6", 85, 105, 2, 3);
+  // mưa phía sau mái
+  drops.forEach(d => { d.y += d.sp * (d.near ? 2.4 : 1.5) * sp; d.x -= d.sp * .4 * sp; if (d.y > H + 6) { d.y = -d.l * 2; d.x = rnd() * (W + 60); } if (d.y < 20 && d.near) return; c.globalAlpha = d.near ? .8 : .38; c.fillStyle = M.rain; for (let k = 0; k < d.l; k++) c.fillRect((d.x + k * .4) | 0, (d.y - k) | 0, 1, 1); }); c.globalAlpha = 1;
+  // nước nhỏ giọt từ mái
+  drips.forEach(d => { d.y += d.v * (1 + d.y * .03) * sp; if (d.y > SW + 8 + d.ph * 28) { ripples[(d.x | 0) % ripples.length].a = 0; d.y = 19; } c.globalAlpha = .85; c.fillStyle = "#cfe0ff"; c.fillRect(d.x | 0, d.y | 0, 1, 2); c.globalAlpha = 1; });
+  c.fillStyle = "#cfe0ff"; for (let i = 0; i < 26; i++) { c.globalAlpha = .6; c.fillRect(8 + i * 12, 17, 1, 2 + Math.round(Math.sin(t * 2 + i) * 1)); } c.globalAlpha = 1;
+  // gợn nước vũng trên vỉa hè
+  ripples.forEach(r => { r.a += r.s; if (r.a > 12) { r.a = 0; r.x = 20 + rnd() * 270; r.y = SW + 8 + rnd() * 28; } const rx = 1 + r.a * .8, ry = rx * .35; c.globalAlpha = Math.max(0, .55 - r.a * .045); c.fillStyle = "#ffffff"; for (let a = 0; a < 6.28; a += .5) c.fillRect((r.x + Math.cos(a) * rx) | 0, (r.y + Math.sin(a) * ry) | 0, 1, 1); }); c.globalAlpha = 1;
+  // phản chiếu neon trên vỉa hè ướt
+  c.globalCompositeOperation = "lighter"; SIGNS.forEach((s, i) => { c.globalAlpha = .05 * M.wet * M.neon; c.fillStyle = s.col; c.fillRect(s.x - 4, SW + 4, s.txt.length * 4 * s.s + 8, 34); }); c.globalCompositeOperation = "source-over"; c.globalAlpha = 1;
+}
+
+/* ---------- khung cảnh ---------- */
+function setMood(m) {
+  mood = m; M = MOODS[m]; buildBG(); buildFG();
+  $$("[data-mood]").forEach(b => b.setAttribute("aria-pressed", b.dataset.mood === m));
+  document.documentElement.style.setProperty("--ink", "#141a2e");
+  try { LS.setItem("pho-dem-mua:mood", m); } catch (e) {}
+}
+$$("[data-mood]").forEach(b => b.onclick = () => setMood(b.dataset.mood));
+
+/* ---------- âm thanh + hẹn giờ ---------- */
+const au = $("#rain"), playB = $("#play"), vol = $("#vol"), leftEl = $("#left"), leftLab = $("#leftlab");
+let dur = +(LS.getItem("goc:dur") || 3), remain = dur * 3600, ticker = null, fading = false, wl = null;
+const fmt = s => { s = Math.max(0, Math.round(s)); return [s / 3600 | 0, (s % 3600) / 60 | 0, s % 60].map(v => String(v).padStart(2, "0")).join(":"); };
+const showLeft = () => { leftEl.textContent = fmt(remain); };
+const toast = (msg, ms = 3600) => { const e = $("#toast"); e.textContent = msg; e.classList.add("on"); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove("on"), ms); };
+const setVol = v => { au.volume = Math.min(1, Math.max(0, v / 100)); try { LS.setItem("goc:vol", v); } catch (e) {} };
+vol.value = LS.getItem("goc:vol") || 60; setVol(+vol.value); vol.oninput = () => { fading = false; setVol(+vol.value); };
+function setDur(h) { dur = h; remain = h * 3600; try { LS.setItem("goc:dur", h); } catch (e) {} $$("[data-dur]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.dur === h)); showLeft(); leftLab.textContent = "THỜI GIAN CÒN LẠI"; }
+$$("[data-dur]").forEach(b => b.onclick = () => setDur(+b.dataset.dur));
+function tick() {
+  if (au.paused) return;
+  remain -= 1; showLeft();
+  if (remain <= 15 && remain > 0) { fading = true; au.volume = Math.max(0, au.volume * .88); }
+  if (remain <= 0) { finish(); }
+}
+function finish() {
+  clearInterval(ticker); ticker = null; au.pause(); fading = false; setVol(+vol.value); setPlayUI(false);
+  remain = dur * 3600; showLeft(); leftLab.textContent = "ĐÃ HẾT PHIÊN HỌC";
+  toast("Hết " + dur + " giờ rồi! Đứng dậy uống nước, vươn vai một chút nhé 🌿", 9000); chime();
+}
+function setPlayUI(on) { document.body.classList.toggle("playing", on); playB.textContent = on ? "❚❚ Tạm dừng" : "▶ " + (remain === dur * 3600 ? "Bắt đầu" : "Tiếp tục"); playB.setAttribute("aria-label", on ? "Tạm dừng" : "Phát nhạc"); if ("mediaSession" in navigator) navigator.mediaSession.playbackState = on ? "playing" : "paused"; }
+async function toggle() {
+  if (au.paused) {
+    try { setVol(+vol.value); await au.play(); } catch (e) { toast("Trình duyệt chưa cho phát nhạc, bạn bấm lại giúp Meow nhé"); return; }
+    leftLab.textContent = "THỜI GIAN CÒN LẠI"; setPlayUI(true);
+    if (!ticker) ticker = setInterval(tick, 1000);
+    try { if (navigator.wakeLock) wl = await navigator.wakeLock.request("screen"); } catch (e) {}
+  } else { au.pause(); setPlayUI(false); try { wl && wl.release(); } catch (e) {} }
+}
+playB.onclick = toggle;
+au.addEventListener("pause", () => setPlayUI(false)); au.addEventListener("play", () => setPlayUI(true));
+document.addEventListener("visibilitychange", async () => { if (!document.hidden && !au.paused && navigator.wakeLock) { try { wl = await navigator.wakeLock.request("screen"); } catch (e) {} } });
+if ("mediaSession" in navigator) { navigator.mediaSession.metadata = new MediaMetadata({ title: "A Rainy Street", artist: "Eco-Art", album: "Con phố đêm mưa · Meow Meow" }); navigator.mediaSession.setActionHandler("play", toggle); navigator.mediaSession.setActionHandler("pause", toggle); }
+setDur(dur); setPlayUI(false);
+
+/* ---------- chuông + Pomodoro ---------- */
+let ac;
+function chime() { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); [659, 784, 988].forEach((f, i) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = "triangle"; o.frequency.value = f; g.gain.setValueAtTime(0, ac.currentTime + i * .22); g.gain.linearRampToValueAtTime(.18, ac.currentTime + i * .22 + .03); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + i * .22 + .9); o.connect(g).connect(ac.destination); o.start(ac.currentTime + i * .22); o.stop(ac.currentTime + i * .22 + 1); }); } catch (e) {} }
+let pomo = { on: false, phase: "work", left: 1500, n: 0, id: null };
+const pOut = $("#pomoOut"), pBtn = $("#pomoBtn");
+const pShow = () => { const m = String(pomo.left / 60 | 0).padStart(2, "0"), s = String(pomo.left % 60).padStart(2, "0"); pOut.textContent = (pomo.phase === "work" ? "Tập trung " : "Nghỉ ngơi ") + m + ":" + s + (pomo.n ? "  ·  xong " + pomo.n + " lượt" : ""); pOut.style.color = pomo.phase === "work" ? "#ff8fb0" : "#8fe3c8"; };
+pBtn.onclick = () => {
+  if (pomo.on) { clearInterval(pomo.id); pomo = { on: false, phase: "work", left: 1500, n: pomo.n, id: null }; pBtn.textContent = "▶ 25 / 5"; pOut.textContent = "Đã dừng"; return; }
+  pomo.on = true; pomo.phase = "work"; pomo.left = 1500; pBtn.textContent = "■ Dừng"; pShow(); chime();
+  pomo.id = setInterval(() => { pomo.left--; if (pomo.left <= 0) { chime(); if (pomo.phase === "work") { pomo.n++; pomo.phase = "break"; pomo.left = 300; toast("Xong 25 phút! Nghỉ 5 phút nhé ☕"); } else { pomo.phase = "work"; pomo.left = 1500; toast("Hết giờ nghỉ, mình học tiếp nào ✎"); } } pShow(); }, 1000);
+};
+
+/* ---------- giao diện ---------- */
+$("#moreBtn").onclick = e => { const m = $("#more"), open = m.hidden; m.hidden = !open; e.currentTarget.setAttribute("aria-expanded", open); };
+const hideUI = v => document.body.classList.toggle("hideui", v);
+$("#hide").onclick = () => hideUI(true); $("#peek").onclick = () => hideUI(false);
+$("#fs").onclick = () => { if (!document.fullscreenElement) (document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen || (() => {})).call(document.documentElement); else document.exitFullscreen(); };
+$("#fx").onclick = e => { const on = e.currentTarget.getAttribute("aria-pressed") !== "true"; e.currentTarget.setAttribute("aria-pressed", on); document.body.classList.toggle("nofx", !on); };
+addEventListener("keydown", e => {
+  if (e.target.matches("input,textarea")) return;
+  if (e.code === "Space") { e.preventDefault(); toggle(); }
+  else if (e.key === "h" || e.key === "H") hideUI(!document.body.classList.contains("hideui"));
+  else if (e.key === "f" || e.key === "F") $("#fs").click();
+  else if (e.key === "m" || e.key === "M") { au.muted = !au.muted; toast(au.muted ? "Đã tắt tiếng" : "Đã bật tiếng", 1400); }
+});
+const hm = (location.hash.match(/mood=(neon|chieu|sang)/) || [])[1] || LS.getItem("pho-dem-mua:mood") || "night";
+setMood(MOODS[hm] ? hm : "neon");
+requestAnimationFrame(frame);
+})();
+</script>
+<script>document.addEventListener("click",e=>{const d=document.querySelector("details.rooms");if(d&&!d.contains(e.target))d.open=false})</script>
+</body>
+</html>
